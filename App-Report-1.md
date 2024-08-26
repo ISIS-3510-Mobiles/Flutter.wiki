@@ -14,6 +14,9 @@ ReVanced itself is not a monetized app; instead, it’s often distributed as a f
 Downloads and Popularity
 
 ReVanced is not available through traditional app stores like Google Play or the Apple App Store, which can make it harder to gauge exact download numbers. Its distribution typically occurs through third-party sources and forums, and its popularity can vary based on its visibility and user recommendations. Estimates or exact numbers are hard to come by, but it generally attracts a significant user base interested in enhanced features for YouTube.
+
+But just basing off repository follows it has over 19k users and active participants.
+
 Interesting Aspects
 
 - Community-Driven Development: ReVanced is developed by a community of contributors, which means its features and updates are often driven by user feedback and needs.
@@ -24,6 +27,29 @@ Interesting Aspects
 Overall, ReVanced offers a more personalized and ad-free YouTube experience through a combination of enhanced features and community-driven development.
 
 # 2. Repo Description
+
+The app itself is split into multiple repositories (CLI, Patcher, Patches, Integrations, Manager, Website and API), for this report we will focus mostly on the Manager, as it is written in Flutter/Dart. 
+Programming Languages
+
+- Dart (93.8%): The majority of the code is written in Dart, reflecting the use of Flutter for building the cross-platform user interface. Dart is well-suited for developing mobile applications, providing a smooth and responsive user experience.
+- Kotlin (6.0%): A smaller portion of the code is written in Kotlin, which is primarily used for integrating with Android-specific APIs and functionalities. Kotlin’s use indicates that some parts of the app may require native Android capabilities.
+- Ruby (0.2%): A minimal amount of Ruby is present, likely for scripting or automation purposes within the development process.
+
+At the time of writing it has 14 branches that can be seen in the following picture
+![image](https://github.com/user-attachments/assets/d9b71834-c8fa-4646-9132-1e0a9a3aed0d)
+
+and
+
+### Commits
+![image](https://github.com/user-attachments/assets/cd3aced1-1ae5-4600-af18-a778789bf402)
+
+The repository has a substantial number of commits, indicating an active development cycle with continuous improvements and feature additions. Each commit reflects a change in the codebase, from bug fixes to new features, showcasing the repository's evolution.
+
+### Activity
+![image](https://github.com/user-attachments/assets/6288a758-d8cc-4995-aa7d-e9dae6ffcea3)
+
+
+
 # 3. BQ
 ## Type 2
 ### 1. 
