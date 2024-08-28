@@ -35,10 +35,14 @@ Programming Languages
 - Kotlin (6.0%): A smaller portion of the code is written in Kotlin, which is primarily used for integrating with Android-specific APIs and functionalities. Kotlin’s use indicates that some parts of the app may require native Android capabilities.
 - Ruby (0.2%): A minimal amount of Ruby is present, likely for scripting or automation purposes within the development process.
 
-At the time of writing it has 14 branches that can be seen in the following picture
-![image](https://github.com/user-attachments/assets/d9b71834-c8fa-4646-9132-1e0a9a3aed0d)
+At the time of writing it has 15 branches that can be seen in the following picture
+<img width="1307" alt="image" src="https://github.com/user-attachments/assets/47459eb2-9741-45cf-88a3-6439192fb985">
 
-and
+Each branch is reflecting different stages of development and focus. The main branch, the default and stable version, was last updated two weeks ago, while the dev branch is actively maintained with updates occurring every 13 hours. Other branches like feat/translations and fix/translation-rejuv are updated regularly, showcasing ongoing enhancements and fixes. Meanwhile, branches such as compose-dev and feat/installer-dialog are updated less frequently but indicate significant updates and feature additions. Some branches, like ci/crowdin, show longer periods of inactivity but still have a substantial number of commits.
+
+We also can see that different branches serve distinct functional purposes, contributing to various aspects of the app's development and maintenance. The main branch acts as the stable, production-ready version of the app, while the dev branch focuses on integrating new features and improvements before they are merged into the main branch. For instance, branches like feat/translations and fix/translation-rejuv are dedicated to specific functionalities such as enhancing translation support and refining translation-related features. 
+
+In addition, branches like compose-dev and feat/installer-dialog are centered around significant updates and feature additions. The compose-dev branch, for example, involve extensive changes related to the app’s UI/UX components. Meanwhile, feat/installer-dialog appears to be working on refining the installation process by enhancing dialog features. Other branches, such as docs/readme and ci/next-build, address documentation updates and continuous integration (CI) processes, respectively. These branches ensure that the app’s documentation remains current and that the CI pipeline supports ongoing development. 
 
 ### Commits
 ![image](https://github.com/user-attachments/assets/cd3aced1-1ae5-4600-af18-a778789bf402)
@@ -46,15 +50,29 @@ and
 The repository has a substantial number of commits, indicating an active development cycle with continuous improvements and feature additions. Each commit reflects a change in the codebase, from bug fixes to new features, showcasing the repository's evolution.
 
 ### Activity
-![image](https://github.com/user-attachments/assets/6288a758-d8cc-4995-aa7d-e9dae6ffcea3)
+<img width="482" alt="image" src="https://github.com/user-attachments/assets/26849123-3486-479b-af06-62584f9ded23">
+
+With 17.2k stars showing strong approval and 719 forks indicating extensive use and modification by developers, it seems like the app is very influential. The 198 watchers reflect a solid base of users keeping up with updates.
 
 ### LOC
 ![image](https://github.com/user-attachments/assets/19842605-b44d-42f9-b02a-238e97530d92)
 
+The codebase consists of 11,734 lines, with a significant majority written in Dart (85.7%), indicating that the app is mainly developed using Flutter. Other notable components include LICENSE files (4.7%) and Gradle files (1.9%), which handle legal documentation and Android build configurations, respectively. Finally, smaller portions of the codebase are dedicated to various configuration and automation files, such as okt, releaserc, and Fastfile. 
 
 # 3. BQ
 ## Type 2
-### 1. 
-### 2. 
+### 1. Question: "Are there any new updates or features available for the ReVanced app that the user has not yet installed?"
+
+Possible Data Source: The app’s internal update system or server that tracks the latest available versions and features.
+
+Display on Mobile App: A notification or banner in the app’s settings or home screen that informs users about new updates or features, with an option to install or learn more.
+
+### 2. Question: "What are the user's most frequent video quality settings, and can they optimize their viewing experience based on these preferences?"
+
+Possible Data Source: The app’s usage data, which tracks video quality settings selected by the user.
+
+Display on Mobile App: A settings or preferences screen where users can view and adjust their most frequently used video quality settings, possibly with recommendations for optimal settings based on their usage patterns. 
+
+
 ## Type 4 or 5
 ### 1. 
