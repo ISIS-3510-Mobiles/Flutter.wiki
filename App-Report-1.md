@@ -74,5 +74,9 @@ Possible Data Source: The app’s usage data, which tracks video quality setting
 Display on Mobile App: A settings or preferences screen where users can view and adjust their most frequently used video quality settings, possibly with recommendations for optimal settings based on their usage patterns. 
 
 
-## Type 4 or 5
-### 1. 
+## Type 4 or *
+### 1. Question: "Are there any correlations between the types of content users download using ReVanced and their likelihood to engage with premium features?"
+
+Possible Data Source: Internal usage telemetry on downloaded content, premium feature activation logs, and engagement metrics.
+
+Display on Mobile App: A personalized recommendation engine or notification system that suggests premium features or content based on the user's download history and engagement patterns.
