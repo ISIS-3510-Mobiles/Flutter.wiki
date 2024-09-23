@@ -155,19 +155,25 @@ This pattern helps the app update its UI quickly and efficiently, ensuring that 
 
 ## 4. 3 views
 
-### 1. 
-![WhatsApp Image 2024-09-22 at 20 23 58_3bdcc393](https://github.com/user-attachments/assets/3a4e1913-cd4a-4855-a830-a157724c395e)
+### 1. Patcher View
+<img src="https://github.com/user-attachments/assets/3a4e1913-cd4a-4855-a830-a157724c395e" alt="Patcher View" width="600" />
 
 The **PatchesSelectorView** is a Flutter widget that provides users with a user-friendly interface for selecting patches. The view is built using the `ViewModelBuilder` from the **Stacked** architecture, which promotes a separation of concerns by managing the logic through the `PatchesSelectorViewModel`. This approach allows the UI to focus on rendering the appropriate elements based on the current state, such as displaying available patches, handling user actions, and managing selections.
 
 The UI consists of a **floating action button** that is dynamically visible based on the patches selected by the user. When patches are available, users can interact with the button to confirm their choices. The main content of the view is a **CustomScrollView**, which includes a **SliverAppBar** with a search bar for filtering patches. It also features different UI elements for handling patch categories like "new patches" or "universal patches." The view also integrates actions for selecting default or clearing patches through **ActionChips**, providing quick controls. The interaction with the `ManagerAPI` service ensures that patch-related functionalities (such as enabling/disabling patch changes) are abstracted from the UI layer, creating a clean and maintainable architecture.
 
-### 2. 
-![Screenshot_20240922-232044_ReVanced Manager](https://github.com/user-attachments/assets/365d15c9-679e-4e3c-bafe-fa6646987676)
+### 2. Settings View
+<img src="https://github.com/user-attachments/assets/a9d33bdb-27ad-48d7-8a48-71eb969be36b" alt="Settings View" width="600" />
+
 
 The **SettingsView** in the ReVanced App showcases a clean UI, utilizing a palette that enhances usability. The design emphasizes clarity, with straightforward navigation that allows users to access settings and features efficiently. Key components include a well-structured layout, intuitive buttons, and consistent typography that aligns with the app's functionality. The use of modal dialogs for warnings and confirmations contributes to an engaging user experience by keeping users informed without overwhelming them.
 
 However, there are areas for improvement, particularly in enhancing visual feedback during interactions and providing more distinct visual cues for actionable items. While the overall look is appealing and familiar, introducing more contrast in certain elements could make critical functions stand out better. Additionally, incorporating subtle animations could improve the overall flow and user engagement.
+
+### 3. Dashboard View
+<img src="https://github.com/user-attachments/assets/659dd114-9970-4876-9d78-54e6d41be72b" alt="Dashboard View" width="600" />
+
+
 
 ## 5. 3 quality attributes
 
