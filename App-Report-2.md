@@ -1,3 +1,11 @@
+# Highlights
+
+## 1. Recommendations
+We got all 15 points on App report 1 so no changes were made
+
+## 2. Repo Link
+https://github.com/ReVanced
+
 # App Report 1
 # 1. Chosen APP
 ReVanced is an application designed to enhance the YouTube experience by providing additional features and customizations not available in the official YouTube app. Here’s a thorough description of ReVanced:
@@ -115,10 +123,41 @@ In the above line, the `ManagerAPI` is accessed via a **Service Locator** patter
 ### Repository Pattern Role:
 The `ManagerAPI` acts as a **repository**, providing a clean API to interact with patches and their state. This pattern allows the `PatchesSelectorView` to focus on presenting the data rather than handling complex business logic or data source interactions directly. This abstraction helps in maintaining, testing, and scaling the app easily.
 
+### 2. Observer Pattern (via ViewModel)
+
+In the [`SettingsViewModel`](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/settings/settings_viewmodel.dart) class, the **Observer Pattern** is used by extending the `BaseViewModel` from the **Stacked** architecture ([Stacked Documentation](https://pub.dev/packages/stacked)). This setup allows the UI to automatically update whenever the state or data changes, without needing to manually refresh anything.
+
+#### Example:
+```dart
+class SettingsViewModel extends BaseViewModel {
+  bool isPatchesAutoUpdate() {
+    return _managerAPI.isPatchesAutoUpdate();
+  }
+
+  void setPatchesAutoUpdate(bool value) {
+    _managerAPI.setPatchesAutoUpdate(value);
+    notifyListeners();
+  }
+}
+```
+In this example, the `setPatchesAutoUpdate` method changes the auto-update setting and then calls `notifyListeners()`. This kicks off a UI update, meaning any UI components that are keeping an eye on this ViewModel will automatically rebuild to show the latest changes.
+
+**Observer Pattern in Action:**
+The `SettingsViewModel` acts as an observable object. When its state changes (like when `setPatchesAutoUpdate()` is used), it lets the observing views know, which triggers an update. This helps to separate the UI from the logic behind it, making sure that the interface stays in sync with whatever is going on under the hood.
+
+**Key Elements:**
+- `notifyListeners()` – Tells all the listeners (e.g., UI components) that something in the model has changed, which makes them rebuild.
+- The `BaseViewModel` class from the Stacked package enables this reactive behavior. It's a great way to keep things organized and makes the app more efficient when it comes to updating the UI.
+
+This pattern helps the app update its UI quickly and efficiently, ensuring that any state changes are reflected across the components that depend on it.
+
+
+
 ## 4. 3 views
 
 ### 1. 
 ![WhatsApp Image 2024-09-22 at 20 23 58_3bdcc393](https://github.com/user-attachments/assets/3a4e1913-cd4a-4855-a830-a157724c395e)
+
 The **PatchesSelectorView** is a Flutter widget that provides users with a user-friendly interface for selecting patches. The view is built using the `ViewModelBuilder` from the **Stacked** architecture, which promotes a separation of concerns by managing the logic through the `PatchesSelectorViewModel`. This approach allows the UI to focus on rendering the appropriate elements based on the current state, such as displaying available patches, handling user actions, and managing selections.
 
 The UI consists of a **floating action button** that is dynamically visible based on the patches selected by the user. When patches are available, users can interact with the button to confirm their choices. The main content of the view is a **CustomScrollView**, which includes a **SliverAppBar** with a search bar for filtering patches. It also features different UI elements for handling patch categories like "new patches" or "universal patches." The view also integrates actions for selecting default or clearing patches through **ActionChips**, providing quick controls. The interaction with the `ManagerAPI` service ensures that patch-related functionalities (such as enabling/disabling patch changes) are abstracted from the UI layer, creating a clean and maintainable architecture.
@@ -126,11 +165,11 @@ The UI consists of a **floating action button** that is dynamically visible base
 ### 2. 
 ![Screenshot_20240922-232044_ReVanced Manager](https://github.com/user-attachments/assets/365d15c9-679e-4e3c-bafe-fa6646987676)
 
-The **SettingsView** ... 
+The **SettingsView** in the ReVanced App showcases a clean UI, utilizing a palette that enhances usability. The design emphasizes clarity, with straightforward navigation that allows users to access settings and features efficiently. Key components include a well-structured layout, intuitive buttons, and consistent typography that aligns with the app's functionality. The use of modal dialogs for warnings and confirmations contributes to an engaging user experience by keeping users informed without overwhelming them.
+
+However, there are areas for improvement, particularly in enhancing visual feedback during interactions and providing more distinct visual cues for actionable items. While the overall look is appealing and familiar, introducing more contrast in certain elements could make critical functions stand out better. Additionally, incorporating subtle animations could improve the overall flow and user engagement.
 
 ## 5. 3 quality attributes
-
-### 1. A key **quality attribute** for the **PatchesSelectorView** is **usability**. 
 
 ### Usability
 Usability encompasses how easy and intuitive the interface is for users to navigate, understand, and interact with the available options. In this view, usability is enhanced through features such as:
@@ -141,6 +180,20 @@ Usability encompasses how easy and intuitive the interface is for users to navig
 - **Informative Labels and Tooltips**: ActionChips include descriptive labels and tooltips, guiding users on their functions.
 
 By focusing on usability, the view ensures that users can efficiently select and manage patches, leading to a more satisfying overall experience.
+
+### Responsiveness
+Responsiveness in the ReVanced App is a critical quality attribute that enhances user experience by providing immediate feedback when users interact with settings. This is achieved through efficient state management, allowing for quick updates to the UI. Key aspects include:
+
+- **Immediate State Updates**: Changes made to settings, such as enabling auto-update, trigger instant updates in the UI without lag, ensuring users see the effects of their actions right away.
+  
+- **Visual Feedback**: Elements of the interface, such as toggles and buttons, change their state visibly when interacted with, making it clear to users that their input has been recognized.
+  
+- **Consistent Performance**: The app maintains smooth transitions and animations, which helps users feel that their interactions are fluid and responsive, rather than disjointed or slow.
+  
+- **Efficient Resource Management**: Background operations, such as importing and exporting files, are handled seamlessly, ensuring that the UI remains responsive even during potentially resource-intensive tasks.
+
+By prioritizing responsiveness, the ReVanced App ensures that users remain satisfied, as they experience a seamless interaction with the app.
+
 
 ## 6. Libraries
 
