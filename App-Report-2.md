@@ -123,6 +123,11 @@ The **PatchesSelectorView** is a Flutter widget that provides users with a user-
 
 The UI consists of a **floating action button** that is dynamically visible based on the patches selected by the user. When patches are available, users can interact with the button to confirm their choices. The main content of the view is a **CustomScrollView**, which includes a **SliverAppBar** with a search bar for filtering patches. It also features different UI elements for handling patch categories like "new patches" or "universal patches." The view also integrates actions for selecting default or clearing patches through **ActionChips**, providing quick controls. The interaction with the `ManagerAPI` service ensures that patch-related functionalities (such as enabling/disabling patch changes) are abstracted from the UI layer, creating a clean and maintainable architecture.
 
+### 2. 
+![Screenshot_20240922-232044_ReVanced Manager](https://github.com/user-attachments/assets/365d15c9-679e-4e3c-bafe-fa6646987676)
+
+The **SettingsView** ... 
+
 ## 5. 3 quality attributes
 
 ### 1. A key **quality attribute** for the **PatchesSelectorView** is **usability**. 
