@@ -95,8 +95,33 @@ We got all 15 points on App report 1 so no changes were made
 https://github.com/ReVanced
 
 ## 3. 3 design patterns
+### 1. In the provided [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/patches_selector/patches_selector_view.dart) for **PatchesSelectorView**, a clear example of the **Repository Pattern** can be observed through the interaction with the `ManagerAPI` service. This service abstracts data access logic (such as checking if patches can be changed or showing warnings) and is used to manage the patch-related data and operations.
+
+Here’s a breakdown of how the **Repository Pattern** is applied:
+
+### Example:
+```dart
+final _managerAPI = locator<ManagerAPI>();
+```
+
+line 19 of the provided code
+
+In the above line, the `ManagerAPI` is accessed via a **Service Locator** pattern. This abstracts the underlying details of data retrieval, making the widget unaware of the actual source of the data (e.g., network, database, or cache). It provides methods like:
+
+- `isPatchesChangeEnabled()` – Checks whether patch changes are enabled.
+- `showPatchesChangeWarning()` – Determines if a warning should be shown.
+- `showPatchesChangeWarningDialog()` – Displays a dialog with the warning.
+
+### Repository Pattern Role:
+The `ManagerAPI` acts as a **repository**, providing a clean API to interact with patches and their state. This pattern allows the `PatchesSelectorView` to focus on presenting the data rather than handling complex business logic or data source interactions directly. This abstraction helps in maintaining, testing, and scaling the app easily.
 
 ## 4. 3 views
+
+### 1. 
+![WhatsApp Image 2024-09-22 at 20 23 58_3bdcc393](https://github.com/user-attachments/assets/3a4e1913-cd4a-4855-a830-a157724c395e)
+The **PatchesSelectorView** is a Flutter widget that provides users with a user-friendly interface for selecting patches. The view is built using the `ViewModelBuilder` from the **Stacked** architecture, which promotes a separation of concerns by managing the logic through the `PatchesSelectorViewModel`. This approach allows the UI to focus on rendering the appropriate elements based on the current state, such as displaying available patches, handling user actions, and managing selections.
+
+The UI consists of a **floating action button** that is dynamically visible based on the patches selected by the user. When patches are available, users can interact with the button to confirm their choices. The main content of the view is a **CustomScrollView**, which includes a **SliverAppBar** with a search bar for filtering patches. It also features different UI elements for handling patch categories like "new patches" or "universal patches." The view also integrates actions for selecting default or clearing patches through **ActionChips**, providing quick controls. The interaction with the `ManagerAPI` service ensures that patch-related functionalities (such as enabling/disabling patch changes) are abstracted from the UI layer, creating a clean and maintainable architecture.
 
 ## 5. 3 quality attributes
 
