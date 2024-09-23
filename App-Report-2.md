@@ -125,4 +125,16 @@ The UI consists of a **floating action button** that is dynamically visible base
 
 ## 5. 3 quality attributes
 
+### 1. A key **quality attribute** for the **PatchesSelectorView** is **usability**. 
+
+### Usability
+Usability encompasses how easy and intuitive the interface is for users to navigate, understand, and interact with the available options. In this view, usability is enhanced through features such as:
+
+- **Clear Navigation**: The use of a SliverAppBar with a back button allows users to easily return to the previous screen.
+- **Search Functionality**: The integrated search bar enables users to quickly filter patches, improving the efficiency of finding relevant options.
+- **Dynamic Feedback**: The floating action button's visibility changes based on the selection state, providing immediate feedback on available actions.
+- **Informative Labels and Tooltips**: ActionChips include descriptive labels and tooltips, guiding users on their functions.
+
+By focusing on usability, the view ensures that users can efficiently select and manage patches, leading to a more satisfying overall experience.
+
 ## 6. Libraries
