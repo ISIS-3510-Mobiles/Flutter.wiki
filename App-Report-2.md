@@ -138,3 +138,97 @@ Usability encompasses how easy and intuitive the interface is for users to navig
 By focusing on usability, the view ensures that users can efficiently select and manage patches, leading to a more satisfying overall experience.
 
 ## 6. Libraries
+
+Here’s a description of the libraries and dependencies used in the **ReVanced Manager** app, along with their purposes:
+
+### Libraries and Dependencies
+
+1. **animations**: Provides pre-built animations for Flutter applications, enhancing the visual experience with transitions and effects.
+
+2. **collection**: Offers additional collection types and utilities, such as sets and maps, for easier data manipulation.
+
+3. **connectivity_plus**: Checks the device's network connectivity status, allowing the app to respond to changes in connectivity.
+
+4. **device_apps**: A plugin that interacts with installed applications on the device, enabling features like launching and managing other apps.
+
+5. **device_info_plus**: Retrieves information about the device, such as operating system version and hardware details.
+
+6. **dio**: A powerful HTTP client for Dart, used for making network requests, including support for interceptors and global configuration.
+
+7. **dio_cache_interceptor**: Adds caching capabilities to Dio, enabling responses to be stored and retrieved to improve performance.
+
+8. **dynamic_color**: Provides tools for creating dynamic color themes based on user preferences or system settings.
+
+9. **dynamic_themes**: Allows the app to support multiple themes that can be switched at runtime, enhancing user customization.
+
+10. **expandable**: A widget for creating expandable and collapsible content, useful for displaying information in a compact format.
+
+11. **file_picker**: Facilitates file selection from the device’s storage, allowing users to upload or choose files easily.
+
+12. **flutter_background**: Enables the app to run tasks in the background, crucial for functionalities that need to persist even when the app is not in the foreground.
+
+13. **flutter_cache_manager**: Manages caching of files for better performance and offline access, especially for network resources.
+
+14. **flutter_file_dialog**: Provides a platform-native file dialog to pick files, enhancing the user experience with a familiar interface.
+
+15. **flutter_local_notifications**: Allows scheduling and displaying notifications, keeping users informed about app-related events.
+
+16. **flutter_localizations**: Supports localization, enabling the app to provide content in multiple languages.
+
+17. **flutter_markdown**: Renders Markdown text within the app, useful for displaying formatted content.
+
+18. **fluttertoast**: Displays simple toast messages for quick feedback to the user.
+
+19. **font_awesome_flutter**: Provides access to Font Awesome icons, enriching the UI with a variety of icons.
+
+20. **google_fonts**: Offers a collection of Google Fonts for use in the app, enhancing typography.
+
+21. **injectable**: A dependency injection library that simplifies the management of service instances within the app.
+
+22. **intl**: Provides internationalization and localization support, making it easier to format dates, numbers, and messages.
+
+23. **json_annotation**: Facilitates JSON serialization and deserialization, helping in handling API responses and data storage.
+
+24. **language_code**: A utility for working with language codes, essential for localization features.
+
+25. **logcat**: A library for logging and debugging, useful for capturing and displaying log messages.
+
+26. **package_info_plus**: Retrieves information about the app package, such as version and build number.
+
+27. **path_provider**: Provides access to commonly used locations on the filesystem, like temporary and application directories.
+
+28. **permission_handler**: Manages app permissions, allowing the app to request and check the status of permissions.
+
+29. **root**: A library for managing root access on devices, critical for advanced patching features.
+
+30. **screenshot_callback**: Enables capturing screenshots and reacting to screenshot events.
+
+31. **share_plus**: Facilitates sharing content from the app to other applications, enhancing user interaction.
+
+32. **shared_preferences**: A simple key-value store for saving user preferences and app settings.
+
+33. **skeletons**: Provides skeleton loading screens, improving perceived performance during content loading.
+
+34. **slang**: A library for parsing and handling slang in strings, enhancing the user experience in text handling.
+
+35. **stacked**: An architecture library that provides tools for managing state and dependency injection in Flutter apps.
+
+36. **synchronized**: Provides synchronization utilities for managing access to shared resources, enhancing concurrency control.
+
+37. **timeago**: Displays time intervals in a human-readable format (e.g., "2 hours ago"), improving content presentation.
+
+38. **timezone**: Handles time zone conversions and manipulations, essential for time-related features.
+
+39. **url_launcher**: Allows launching URLs in a browser or other applications, providing external navigation options.
+
+40. **wakelock_plus**: Keeps the device awake during specific operations, ensuring that the app can complete tasks without interruption.
+
+### Development Dependencies
+
+- **analyzer**: Analyzes Dart code for issues, helping maintain code quality.
+- **build_runner**: Facilitates code generation for Dart projects, used in conjunction with other generators.
+- **flutter_lints**: Provides linting rules for Flutter projects, promoting best practices in code style and quality.
+- **injectable_generator**: Generates code for dependency injection, reducing boilerplate code.
+- **json_serializable**: Automatically generates JSON serialization code based on data classes, simplifying data handling.
+
+This collection of libraries and dependencies enables **ReVanced Manager** to provide a robust, feature-rich experience for users looking to patch their favorite apps seamlessly.
