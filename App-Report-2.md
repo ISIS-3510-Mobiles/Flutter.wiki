@@ -88,4 +88,16 @@ How it benefits the Business/App: By identifying correlations between downloaded
 
 # App Report 2
 
-## 1. 
+## 1. Recommendations
+We got all 15 points on App report 1 so no changes were made
+
+## 2. Repo Link
+https://github.com/ReVanced
+
+## 3. 3 design patterns
+
+## 4. 3 views
+
+## 5. 3 quality attributes
+
+## 6. Libraries
