@@ -1,9 +1,11 @@
-# Highlights
+# Team 24 - Dart
 
-## 1. Recommendations
+## Highlights
+
+### 1. Recommendations
 We got all 15 points on App report 1 so no changes were made
 
-## 2. Repo Link
+### 2. Repo Link
 https://github.com/ReVanced
 
 # App Report 1
