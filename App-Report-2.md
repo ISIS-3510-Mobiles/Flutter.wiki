@@ -175,7 +175,11 @@ However, there are areas for improvement, particularly in enhancing visual feedb
 ### 3. Dashboard View
 <img src="https://github.com/user-attachments/assets/659dd114-9970-4876-9d78-54e6d41be72b" alt="Dashboard View" width="600" />
 
+The **DashboardView** in the ReVanced app features a clean and functional design focused on providing users with quick access to updates and installed apps. The dark theme helps reduce eye stress especially in dim light environments. The layout is simple, with clearly defined sections that organize information in a clear way. The color scheme is predominantly dark, with light purple buttons that stand out against the background, making key actions like *Show changelog* and *Info* easily recognizable. The sans-serif typography is clear and consistent, ensuring that it is easy to read across the interface.
 
+The design is well-structured into three main sections: *Updates*, *Last patched app*, and *Installed apps.* These sections are evenly spaced allowing users to process information quickly without feeling overwhelmed. Interactive elements like buttons are placed next to relevant information making navigation intuitive and easy for any user to try it out from the beginning. The rectangular rounded buttons are part of an appealing and familiar interface while keeping everything simple.
+
+Some areas for improvement include adding subtle visual feedback or animations, such as color changes or elevation effects when interacting with buttons to enhance user engagement. Additionally, the *Info* buttons could be a bit different in design or color to emphasize their importance compared to other elements.
 
 ## 5. 3 quality attributes
 
