@@ -160,8 +160,7 @@ In the provided [code](https://github.com/ReVanced/revanced-manager/blob/main/li
 Here’s a breakdown of how the MVVM Pattern is applied:
 
 #### Example:
-```
-dart
+```dart
 return ViewModelBuilder<SettingsViewModel>.reactive(
    viewModelBuilder: () => SettingsViewModel(),
    builder: (context, model, child) => Scaffold(
