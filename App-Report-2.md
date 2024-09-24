@@ -153,7 +153,43 @@ The `SettingsViewModel` acts as an observable object. When its state changes (li
 
 This pattern helps the app update its UI quickly and efficiently, ensuring that any state changes are reflected across the components that depend on it.
 
+### 3. MVVM Pattern (via SettingsView)
 
+In the provided [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/settings/settings_view.dart) for SettingsView, a clear example of the MVVM (Model-View-ViewModel) Pattern is implemented through the ViewModelBuilder from the stacked package. The pattern separates the concerns between the view (SettingsView) and the logic (SettingsViewModel), with the ViewModel handling the business logic and state while the view focuses on rendering UI components.
+
+Here’s a breakdown of how the MVVM Pattern is applied:
+
+#### Example:
+```
+dart
+return ViewModelBuilder<SettingsViewModel>.reactive(
+   viewModelBuilder: () => SettingsViewModel(),
+   builder: (context, model, child) => Scaffold(
+      body: CustomScrollView(
+         slivers: <Widget>[
+            CustomSliverAppBar(...),
+            SliverList(...),
+         ],
+      ),
+   ),
+);
+```
+
+beginning on line 25 of the provided code
+
+In the above code, the SettingsViewModel is instantiated through ViewModelBuilder and passed to the view (SettingsView). The view reacts to changes in the ViewModel, which handles user actions, manages the state and interacts with other services as needed. The builder callback is used to rebuild the UI when the model changes, ensuring that the view reflects the latest state of the application.
+
+- `viewModelBuilder: () => SettingsViewModel()` – Creates the ViewModel for this view.
+- `builder: (context, model, child)` – Provides access to the ViewModel, allowing the UI to be updated based on its state.
+
+In general terms, for this part the ViewModel (`SettingsViewModel``) manages the logic of the view and its state, whereas the view (`SettingsView`, which extends `StatelessWidget`) is on charge of the visual representation to the user. The MVVM model is facilitated through the package `stacked` that is imported via the following line.
+
+#### Example:
+```dart
+import 'package:stacked/stacked.dart';
+```
+
+line 15 of the provided code
 
 ## 4. 3 views
 
