@@ -179,7 +179,7 @@ The **DashboardView** in the ReVanced app features a clean and functional design
 
 The design is well-structured into three main sections: *Updates*, *Last patched app*, and *Installed apps.* These sections are evenly spaced allowing users to process information quickly without feeling overwhelmed. Interactive elements like buttons are placed next to relevant information making navigation intuitive and easy for any user to try it out from the beginning. The rectangular rounded buttons are part of an appealing and familiar interface while keeping everything simple.
 
-Some areas for improvement include adding subtle visual feedback or animations, such as color changes or elevation effects when interacting with buttons to enhance user engagement. Additionally, the *Info* buttons could be a bit different in design or color to emphasize their importance compared to other elements.
+Some areas for improvement include adding subtle animations as elevation effects when interacting with buttons to enhance user engagement. Additionally, the *Info* buttons could be a bit different in design or color to emphasize their importance compared to other elements.
 
 ## 5. 3 quality attributes
 
@@ -206,6 +206,17 @@ Responsiveness in the ReVanced App is a critical quality attribute that enhances
 
 By prioritizing responsiveness, the ReVanced App ensures that users remain satisfied, as they experience a seamless interaction with the app.
 
+### Maintainability
+
+Maintainability is a key quality attribute in the ReVanced app, ensuring that the app can be easily updated and adapted over time. This is achieved through several design choices that make the system adaptable and reduce complexity for future modifications:
+
+- **Modular Design:** The settings, dashboard, and patching functions are separated into distinct views with clear, isolated roles. This separation allows developers to update or modify individual sections without affecting the entire system, improving the maintainability of the app.
+
+- **Version Compatibility Checks:** By integrating automatic compatibility checks and version suggestions, the app ensures that only the appropriate patches and updates are applied, preventing errors or conflicts that could arise from incompatible versions reducing the need for troubleshooting and long-term maintenance.
+
+- **Simplified Update Process:** The ability to view changelogs and update patches directly from the dashboard supports maintainability by giving users and developers clear visibility into changes, which helps developers track issues and implement fixes efficiently.
+
+By focusing on maintainability, the ReVanced app ensures long-term stability and ease of updates, making it easier for developers to improve and extend functionality while minimizing the risk of system degradation over time.
 
 ## 6. Libraries
 
