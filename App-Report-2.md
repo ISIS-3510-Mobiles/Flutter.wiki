@@ -51,6 +51,7 @@ Programming Languages
 
 At the time of writing it has 15 branches that can be seen in the following picture
 ![image](https://github.com/user-attachments/assets/47459eb2-9741-45cf-88a3-6439192fb985)
+**Figura n:** Título de la figura
 
 Each branch is reflecting different stages of development and focus. The main branch, the default and stable version, was last updated two weeks ago, while the dev branch is actively maintained with updates occurring every 13 hours. Other branches like feat/translations and fix/translation-rejuv are updated regularly, showcasing ongoing enhancements and fixes. Meanwhile, branches such as compose-dev and feat/installer-dialog are updated less frequently but indicate significant updates and feature additions. Some branches, like ci/crowdin, show longer periods of inactivity but still have a substantial number of commits.
 
@@ -64,7 +65,7 @@ In addition, branches like compose-dev and feat/installer-dialog are centered ar
 The repository has a substantial number of commits, indicating an active development cycle with continuous improvements and feature additions. Each commit reflects a change in the codebase, from bug fixes to new features, showcasing the repository's evolution.
 
 ### Activity
-<img width="482" alt="image" src="https://github.com/user-attachments/assets/26849123-3486-479b-af06-62584f9ded23">
+![image](https://github.com/user-attachments/assets/26849123-3486-479b-af06-62584f9ded23)
 
 With 17.2k stars showing strong approval and 719 forks indicating extensive use and modification by developers, it seems like the app is very influential. The 198 watchers reflect a solid base of users keeping up with updates.
 
@@ -193,22 +194,21 @@ line 15 of the provided code
 ## 4. 3 views
 
 ### 1. Patcher View
-<img src="https://github.com/user-attachments/assets/3a4e1913-cd4a-4855-a830-a157724c395e" alt="Patcher View" width="600" />
+![image](https://github.com/user-attachments/assets/3a4e1913-cd4a-4855-a830-a157724c395e)
 
 The **PatchesSelectorView** is a Flutter widget that provides users with a user-friendly interface for selecting patches. The view is built using the `ViewModelBuilder` from the **Stacked** architecture, which promotes a separation of concerns by managing the logic through the `PatchesSelectorViewModel`. This approach allows the UI to focus on rendering the appropriate elements based on the current state, such as displaying available patches, handling user actions, and managing selections.
 
 The UI consists of a **floating action button** that is dynamically visible based on the patches selected by the user. When patches are available, users can interact with the button to confirm their choices. The main content of the view is a **CustomScrollView**, which includes a **SliverAppBar** with a search bar for filtering patches. It also features different UI elements for handling patch categories like "new patches" or "universal patches." The view also integrates actions for selecting default or clearing patches through **ActionChips**, providing quick controls. The interaction with the `ManagerAPI` service ensures that patch-related functionalities (such as enabling/disabling patch changes) are abstracted from the UI layer, creating a clean and maintainable architecture.
 
 ### 2. Settings View
-<img src="https://github.com/user-attachments/assets/a9d33bdb-27ad-48d7-8a48-71eb969be36b" alt="Settings View" width="600" />
-
+![image](https://github.com/user-attachments/assets/a9d33bdb-27ad-48d7-8a48-71eb969be36b)
 
 The **SettingsView** in the ReVanced App showcases a clean UI, utilizing a palette that enhances usability. The design emphasizes clarity, with straightforward navigation that allows users to access settings and features efficiently. Key components include a well-structured layout, intuitive buttons, and consistent typography that aligns with the app's functionality. The use of modal dialogs for warnings and confirmations contributes to an engaging user experience by keeping users informed without overwhelming them.
 
 However, there are areas for improvement, particularly in enhancing visual feedback during interactions and providing more distinct visual cues for actionable items. While the overall look is appealing and familiar, introducing more contrast in certain elements could make critical functions stand out better. Additionally, incorporating subtle animations could improve the overall flow and user engagement.
 
 ### 3. Dashboard View
-<img src="https://github.com/user-attachments/assets/659dd114-9970-4876-9d78-54e6d41be72b" alt="Dashboard View" width="600" />
+![image](https://github.com/user-attachments/assets/659dd114-9970-4876-9d78-54e6d41be72b)
 
 The **DashboardView** in the ReVanced app features a clean and functional design focused on providing users with quick access to updates and installed apps. The dark theme helps reduce eye stress especially in dim light environments. The layout is simple, with clearly defined sections that organize information in a clear way. The color scheme is predominantly dark, with light purple buttons that stand out against the background, making key actions like *Show changelog* and *Info* easily recognizable. The sans-serif typography is clear and consistent, ensuring that it is easy to read across the interface.
 
