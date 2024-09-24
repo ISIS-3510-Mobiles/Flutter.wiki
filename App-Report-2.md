@@ -50,7 +50,7 @@ Programming Languages
 - Ruby (0.2%): A minimal amount of Ruby is present, likely for scripting or automation purposes within the development process.
 
 At the time of writing it has 15 branches that can be seen in the following picture
-<img width="1307" alt="image" src="https://github.com/user-attachments/assets/47459eb2-9741-45cf-88a3-6439192fb985">
+![image](https://github.com/user-attachments/assets/47459eb2-9741-45cf-88a3-6439192fb985)
 
 Each branch is reflecting different stages of development and focus. The main branch, the default and stable version, was last updated two weeks ago, while the dev branch is actively maintained with updates occurring every 13 hours. Other branches like feat/translations and fix/translation-rejuv are updated regularly, showcasing ongoing enhancements and fixes. Meanwhile, branches such as compose-dev and feat/installer-dialog are updated less frequently but indicate significant updates and feature additions. Some branches, like ci/crowdin, show longer periods of inactivity but still have a substantial number of commits.
 
