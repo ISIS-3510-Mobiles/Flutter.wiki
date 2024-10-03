@@ -1,21 +1,25 @@
 # 1 List all the business questions that you will implement with their respective type
 
-## Type 1 Business Question (App's Telemetry): 
+## **Type 1 Business Question (App's Telemetry):**
 
-Dart - Question2: "Which day of the week do users log the most hours on the app?"
+- **Question2:** "Which day of the week do users log the most hours on the app?"
 
-Dart - Context Q2: Knowing when users are most active can help tailor content delivery, feature updates, and promotional activities to times when they are most likely to be seen and interacted with. This simple metric can significantly impact user engagement strategies.
+- **Context Q2:** Knowing when users are most active can help tailor content delivery, feature updates, and promotional activities to times when they are most likely to be seen and interacted with. This simple metric can significantly impact user engagement strategies.
 
 ## **Type 2 Business Question (Direct User Experience Improvement):**
 
 - **Question1:** "What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?"
 - **Context Q1:** This question focuses on identifying the key pain points within the checkout process that lead to cart abandonment. By understanding which steps are causing users to abandon their purchases, targeted improvements can be made to enhance the overall user experience and increase conversion rates.
 
-
-
 - **Question 4:** "How frequently do users engage with the sustainability tracking feature, and what patterns can be observed in terms of user interaction over time?"
 
 - **Context Q4**: This question focuses on increasing user interaction with the sustainability tracking feature. By making it more prominent and easier to access, the app can better emphasize its core mission of sustainability, leading to a deeper sense of accomplishment for users and a stronger connection with the platform's purpose.
+
+## **Type 3 Business Question (Features Analysis):**
+
+- **Question 3:** "Which product listing categories (e.g., vintage, branded, casual wear) receive the least traffic and conversions?"
+
+- **Context Q3:** This question helps analyze whether certain categories are underperforming. Based on the insights, the app team can decide to remove or merge these categories, promote them differently, or revamp their presentation to increase their appeal.
 
 
 # 2 List all the implemented functionalities.
@@ -154,3 +158,4 @@ Links to the implementations:
 | [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart) | Contains the registration of the time of the app and other statistics needed to fulfill BQ 2 Type 1 |
 |[Sustainability View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/external-sustainability/flutter_application_1/lib/features/personalization/screens/sustainability/sustainability.dart)| Contains the sustainability options to answer the BQ 4 type 2|
 |[Cart View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/shop/screens/cart/cart.dart)| Contains the view that feeds the analytics engine for BQ 1 Type 2|
+| [List of Items View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/bq-type3/ecostyle/lib/views/list_items_view.dart) | Contains the view that feeds the analytics engine for BQ 3 Type 3. |
