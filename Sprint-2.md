@@ -6,6 +6,11 @@ Dart - Question2: "Which day of the week do users log the most hours on the app?
 
 Dart - Context Q2: Knowing when users are most active can help tailor content delivery, feature updates, and promotional activities to times when they are most likely to be seen and interacted with. This simple metric can significantly impact user engagement strategies.
 
+## **Type 2 Business Question (Direct User Experience Improvement):**
+
+- **Question1:** "What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?"
+- **Context Q1:** This question focuses on identifying the key pain points within the checkout process that lead to cart abandonment. By understanding which steps are causing users to abandon their purchases, targeted improvements can be made to enhance the overall user experience and increase conversion rates.
+
 # 2 List all the implemented functionalities.
 
 ### Use of at least one sensor in the phone
@@ -16,6 +21,17 @@ The implementation of phone biometrics in the *Profile* view for secure password
 https://github.com/user-attachments/assets/20c34853-7fed-4ae9-b018-a98f1308c7a1
 
 https://github.com/user-attachments/assets/11b131a5-4482-4d99-97b2-201e664330ca
+
+### A functionality that answers *Type 2 questions* (User Experience Improvement) could involve tracking user interaction with *Cart-Checkout* to streamline the purchasing process:
+   - *Cart-Checkout functionality*: Use telemetry data to analyze user behavior, such as average checkout time, and optimize the process for reducing abandonment rates.
+   - *View*: Cart-Checkout.
+   - *Data Source*: App telemetry.
+
+![image](https://github.com/user-attachments/assets/ef1b03ba-f86a-4331-ae13-f89f11b3cc3f)
+![image](https://github.com/user-attachments/assets/47201dc9-1b5e-4efe-91f6-828e3c463958)
+
+![image](https://github.com/user-attachments/assets/84a56500-74c0-4d20-987c-4473611b1cc5)
+
 
 ### A context aware functionality
 
@@ -53,6 +69,13 @@ https://github.com/user-attachments/assets/e06ffc5c-f7fb-4257-bd86-f1ad910f407c
 
 https://github.com/user-attachments/assets/26d7097e-6ab1-4c78-a530-6f5a849b7ee3
 
+
+### The *Sustainability* view will connect users to external resources explaining the environmental impact:
+   - *Sustainability functionality*: Link external services to provide educational content on water saved, waste diverted, CO2 emissions, etc., through Firebase Cloud Storage or an external API.
+   - *View*: Sustainability.
+   - *External Services*: Link to external sustainability resources. This is accessed via the button included.
+
+![image](https://github.com/user-attachments/assets/1d920352-0fa2-4690-b3d8-4cc1ba0a85a8)
 
 # 3 Design an analytics stack or pipeline (WIKI)
 
