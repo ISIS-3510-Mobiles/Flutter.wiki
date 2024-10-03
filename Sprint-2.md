@@ -74,12 +74,14 @@ Incorporating Firebase services in the Business Logic Layer offers secure user m
 # 6 Implement the proposed architectural design.
 
 Links to the implementations:
+
 | Implementation | Description |
 |----------------|-------------|
-| [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart) | Contains the implementation of user login functionality, including email/password authentication and Face ID integration. |
-| [Profile View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/profile_view.dart) | Displays user profile information and allows users to manage their account details. |
-| [Firebase Options](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/firebase_options.dart) | Contains Firebase configuration settings for the application, essential for enabling authentication features. |
-| [Main Application File](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/main.dart)| Contains The Main view of the app |
+| [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart) | Implements user login using email/password authentication and Face ID. This view is part of the Presentation Layer, utilizing Flutter's reactive UI for dynamic interaction and Firebase Authentication to securely manage user access. |
+| [Profile View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/profile_view.dart) | Displays user profile data, allowing users to update their information. It connects the UI to Firebase services through the Business Logic Layer, ensuring smooth data synchronization and user experience. |
+| [Firebase Options](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/firebase_options.dart) | Provides the Firebase configuration settings essential for authentication and analytics integration. It supports the separation of concerns in the layered architecture by abstracting configuration from the main logic. |
+| [Main Application File](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/main.dart) | The entry point that initializes the application's routing and structure. It demonstrates the Model-View-Controller (MVC) pattern by handling the transitions between views, such as login and profile, and coordinating business logic execution. |
+
 
 # 7 Implement business questions (BQ).
 
