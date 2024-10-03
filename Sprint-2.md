@@ -84,7 +84,7 @@ Rationale for Architectural Design Choices - Dart:
 
 The architectural design for the EcoStyle application employs a layered architecture that promotes separation of concerns and scalability. By isolating functionalities into distinct layers—Presentation, Business Logic, and Data Access—we enhance maintainability, allowing developers to work on individual components without affecting others. This structure is crucial for future enhancements, enabling seamless integration of additional features like analytics or machine learning without significant rework.
 
-Utilizing the Model-View-Controller (MVC) pattern allows for organized code management, dividing the application into models (data), views (UI), and controllers (logic). This organization facilitates better testability, ensuring that key functionalities, such as user authentication and analytics, are robust. Flutter is chosen for the Presentation Layer due to its reactive UI capabilities and cross-platform compatibility, providing a dynamic and engaging user experience while minimizing development time.
+Utilizing the Model-View-Controller (MVC) and Model-View-ViewModel (MVVM) patterns allow for organized code management, dividing the application into models (data), views (UI), and controllers (logic). This organization facilitates better testability, ensuring that key functionalities, such as user authentication and analytics, are robust. Flutter is chosen for the Presentation Layer due to its reactive UI capabilities and cross-platform compatibility, providing a dynamic and engaging user experience while minimizing development time.
 
 Incorporating Firebase services in the Business Logic Layer offers secure user management through Firebase Authentication, which is essential for handling sensitive information in a marketplace environment. Additionally, Firebase Analytics tracks user interactions, providing insights into user behavior that help tailor content and features. Finally, the Repository Pattern in the Data Access Layer centralizes data management and abstracts underlying data sources
 
@@ -100,6 +100,13 @@ Links to the implementations:
 | [Main Application File](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/main.dart) | The entry point that initializes the application's routing and structure. It demonstrates the Model-View-Controller (MVC) pattern by handling the transitions between views, such as login and profile, and coordinating business logic execution. |
 | [Register View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/register_view.dart) | Implements user registration with Firebase Authentication. After successfully registering, it redirects users to the list items view. This view is part of the Presentation Layer, ensuring that user data is capture
 
+This section outlines the components of the MVVM design pattern used in the application, highlighting their roles and responsibilities.
+
+| Implementation      | Description                                                                                                          |
+|---------------------|----------------------------------------------------------------------------------------------------------------------|
+| [Detail View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/views/detail_view.dart) | Manages everything related to the user interface and communication, focusing solely on presenting information to the user. It handles user interactions and displays product details effectively. This view uses the provided package of flutter in order to implement the MVVM pattern. |
+| [Detail ViewModel](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/view_model/details_view_model.dart) | Serves as an abstraction of the view, containing all the methods and properties needed for its functionality. It directly connects to the view through a 'binder', allowing for seamless updates and changes. |
+| [Product Model](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/models/product_model.dart) | Manages the data model for the information displayed in the view. It facilitates the creation of new products and ensures that data can be efficiently used within the ViewModel. |
 
 
 # 7 Implement business questions (BQ).
