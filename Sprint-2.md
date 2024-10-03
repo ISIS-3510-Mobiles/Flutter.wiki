@@ -131,7 +131,10 @@ This section outlines the components of the MVVM design pattern used in the appl
 | [Detail ViewModel](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/view_model/details_view_model.dart) | Serves as an abstraction of the view, containing all the methods and properties needed for its functionality. It directly connects to the view through a 'binder', allowing for seamless updates and changes. |
 | [Product Model](https://github.com/ISIS-3510-Mobiles/Flutter/blob/context_aware-smart_feature/ecostyle/lib/models/product_model.dart) | Manages the data model for the information displayed in the view. It facilitates the creation of new products and ensures that data can be efficiently used within the ViewModel. |
 
-
+| Implementation | Description |
+|----------------|-------------|
+|[Sustainability View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/external-sustainability/flutter_application_1/lib/features/personalization/screens/sustainability/sustainability.dart)| Shows the environmental impact that the user has based off key metrics arbitrary chosen|
+|[Cart View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/shop/screens/cart/cart.dart)|Shows the implemented cart view|
 # 7 Implement business questions (BQ).
 
 
@@ -139,3 +142,5 @@ Links to the implementations:
 | Implementation | Description |
 |----------------|-------------|
 | [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart) | Contains the registration of the time of the app and other statistics needed to fulfill BQ 2 Type 1 |
+|[Sustainability View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/external-sustainability/flutter_application_1/lib/features/personalization/screens/sustainability/sustainability.dart)| Contains the sustainability options to answer the BQ 4 type 2|
+|[Cart View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/shop/screens/cart/cart.dart)| Contains the view that feeds the analytics engine for BQ 1 Type 2|
