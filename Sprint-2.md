@@ -141,7 +141,10 @@ This section outlines the components of the MVVM design pattern used in the appl
 | Implementation | Description |
 |----------------|-------------|
 |[Sustainability View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/external-sustainability/flutter_application_1/lib/features/personalization/screens/sustainability/sustainability.dart)| Shows the environmental impact that the user has based off key metrics arbitrary chosen|
+|[Sustainability Model](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/personalization/models/sustainability_model.dart)|Models the sustainability attributes for firestore|
 |[Cart View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/shop/screens/cart/cart.dart)|Shows the implemented cart view|
+|[Cart Model](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/shop/models/cart_model.dart)| Models the cart object for firebase|
+|[Cart Service](https://github.com/ISIS-3510-Mobiles/Flutter/blob/type2-cart/flutter_application_1/lib/features/shop/controllers/cart_controler.dart)|Crud for the cart items|
 # 7 Implement business questions (BQ).
 
 
