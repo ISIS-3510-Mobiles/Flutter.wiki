@@ -11,6 +11,13 @@ Dart - Context Q2: Knowing when users are most active can help tailor content de
 - **Question1:** "What specific points in the checkout process contribute most to cart abandonment, and how can they be addressed to improve conversion rates?"
 - **Context Q1:** This question focuses on identifying the key pain points within the checkout process that lead to cart abandonment. By understanding which steps are causing users to abandon their purchases, targeted improvements can be made to enhance the overall user experience and increase conversion rates.
 
+
+
+- **Question 4:** "How frequently do users engage with the sustainability tracking feature, and what patterns can be observed in terms of user interaction over time?"
+
+- **Context Q4**: This question focuses on increasing user interaction with the sustainability tracking feature. By making it more prominent and easier to access, the app can better emphasize its core mission of sustainability, leading to a deeper sense of accomplishment for users and a stronger connection with the platform's purpose.
+
+
 # 2 List all the implemented functionalities.
 
 ### Use of at least one sensor in the phone
