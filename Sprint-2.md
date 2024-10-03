@@ -17,9 +17,21 @@ https://github.com/user-attachments/assets/20c34853-7fed-4ae9-b018-a98f1308c7a1
 
 https://github.com/user-attachments/assets/11b131a5-4482-4d99-97b2-201e664330ca
 
+### A context aware functionality
 
+The context-aware feature leverages the user's location and recent browsing data to enhance their shopping experience. Its primary goal is to help users easily find products of interest that are nearby, thereby encouraging purchase decisions. When a user accesses the app, the feature lists available items based on the order in which they were uploaded. If the app obtains the user's location, it organizes the items by proximity while initial search patterns are still being established.
 
+Additionally, the feature retains a record of the last five items viewed by the user. If it detects that at least three of these items share a common word in their titles, it prioritizes displaying those items first, sorted by relevance. The secondary sorting criterion is the geographic proximity to the user. Each item includes latitude and longitude coordinates, allowing the app to determine how close each product is to the user's current location. This intelligent organization not only facilitates easier access to relevant products but also enhances the overall shopping experience by making it more personalized and efficient.
 
+https://github.com/user-attachments/assets/2233dba7-bac3-470c-adfe-d1cd310a9834
+
+### A functionality that is considered smart feature
+
+This smart feature generates a list of similar products based on the item the user is currently viewing in the 'detail_view'. Its primary aim is to recommend additional products that may interest the user while ensuring they fall within their purchasing range. To achieve this, the feature scans all available products for those that contain at least one word similar to the title of the item being viewed.
+
+If the search yields fewer than three products with similar keywords, the feature then looks for the products with the lowest prices. Ultimately, it compiles a list of three recommended products, prioritizing cost-effectiveness to enhance user savings. By providing tailored recommendations based on user interest and affordability, this functionality enriches the shopping experience and encourages users to explore more options.
+
+https://github.com/user-attachments/assets/908e9b90-c6c9-4213-8569-b6299c7b6595
 
 ### Allow users authentication and use external services
 
