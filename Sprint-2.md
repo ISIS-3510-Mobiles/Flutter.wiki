@@ -1,0 +1,90 @@
+# 1 List all the business questions that you will implement with their respective type
+
+## Type 1 Business Question (App's Telemetry): 
+
+Dart - Question2: "Which day of the week do users log the most hours on the app?"
+
+Dart - Context Q2: Knowing when users are most active can help tailor content delivery, feature updates, and promotional activities to times when they are most likely to be seen and interacted with. This simple metric can significantly impact user engagement strategies.
+
+# 2 List all the implemented functionalities.
+
+### Use of at least one sensor in the phone
+
+The implementation of phone biometrics in the *Profile* view for secure password changes, as well as in the login process, effectively fulfills the requirement of utilizing at least one sensor in the mobile app. By leveraging the phone's biometric sensors, such as fingerprint or face recognition, the app allows users to authenticate their identity seamlessly and securely during both login and password changes. This dual use enhances user experience by providing a convenient method for accessing their accounts and making secure updates, while also reinforcing the app's security measures. Integrating biometric authentication demonstrates an innovative use of the phone's capabilities, aligning with the goal of enhancing app functionality while prioritizing user safety.
+
+
+https://github.com/user-attachments/assets/20c34853-7fed-4ae9-b018-a98f1308c7a1
+
+https://github.com/user-attachments/assets/11b131a5-4482-4d99-97b2-201e664330ca
+
+
+
+
+
+### Allow users authentication and use external services
+
+The implementation of Firebase for authentication in the Login-Register functionality fulfills key requirements for secure user management while allowing authentication through external services. By leveraging Firebase Authentication, the app ensures secure user sign-up, login, and session management, protecting sensitive data with built-in security features. This integration streamlines user management, making it easier for developers to handle authentication workflows efficiently, ultimately improving both security and usability in the app.
+
+- Failed Auth Firebase:
+
+https://github.com/user-attachments/assets/c1736e23-e6b5-44e5-9e0e-01aa01775c84
+
+- Successful Auth Firebase:
+
+https://github.com/user-attachments/assets/a8d1f221-6769-4289-9d24-d41f4b223234
+
+
+
+
+# 3 Design an analytics stack or pipeline (WIKI)
+
+- Analytics pipeline for Q2 Type 1:
+<img width="982" alt="Captura de pantalla 2024-10-02 a la(s) 7 21 37 p  m" src="https://github.com/user-attachments/assets/a7376367-31eb-4923-8406-7005ce70b298">
+
+The EcoStyle analytics stack primarily leverages Firebase Analytics to gather, analyze, and report user interactions within the app. This stack begins with Firebase Authentication, which securely manages user login processes, ensuring that each user’s identity is verified before accessing the app's features. When users log in, Firebase Authentication records essential information, such as the time and method of authentication. This data is crucial for understanding user access patterns and provides a foundation for the analytics collected.
+
+Once authenticated, user interactions are tracked through Firebase Analytics, which captures events such as app sessions, product views, and purchases. This comprehensive data collection allows the EcoStyle team to monitor user behavior effectively. By linking user logins to specific actions within the app, it becomes possible to analyze when users are most active and which days they log the most hours. This information can then inform marketing strategies and content delivery tailored to peak user activity times, ultimately enhancing user engagement.
+
+<img width="1429" alt="Captura de pantalla 2024-10-02 a la(s) 7 10 48 p  m" src="https://github.com/user-attachments/assets/539cabe0-7ce1-4d74-80fd-f14551a45a88">
+<img width="1400" alt="Captura de pantalla 2024-10-02 a la(s) 7 11 40 p  m" src="https://github.com/user-attachments/assets/e99148cc-befe-452d-bc0f-5a51561b2f55">
+
+
+# 4 Describe the architecture of your solution by using the necessary diagrams, patterns, and tactics. (WIKI)
+
+Architecture Design of the EcoStyle Application - Dart:
+
+The architecture of the EcoStyle application is based on a layered approach, which separates concerns and allows for better maintainability and scalability. The primary layers include the Presentation Layer, Business Logic Layer, and Data Access Layer. This structure facilitates the implementation of various design patterns such as Model-View-Controller (MVC) and the Repository Pattern.
+
+In the Presentation Layer, the UI components are designed using Flutter, which allows for a reactive and dynamic user interface. The Business Logic Layer handles authentication and data management through Firebase services, such as Firebase Authentication for user login and registration, and Firebase Analytics for tracking user interactions. The Data Access Layer is responsible for interacting with Firebase services to fetch or store data, ensuring a clear separation between the UI and data handling. This architecture not only enhances code organization but also provides a robust foundation for integrating future functionalities like machine learning and additional analytics.
+
+<img width="989" alt="image" src="https://github.com/user-attachments/assets/b43d9ee5-ae09-4b7f-93db-b703e23e1f02">
+
+
+# 5 Provide a rationale for your architectural design choices. (WIKI)
+
+Rationale for Architectural Design Choices - Dart: 
+
+The architectural design for the EcoStyle application employs a layered architecture that promotes separation of concerns and scalability. By isolating functionalities into distinct layers—Presentation, Business Logic, and Data Access—we enhance maintainability, allowing developers to work on individual components without affecting others. This structure is crucial for future enhancements, enabling seamless integration of additional features like analytics or machine learning without significant rework.
+
+Utilizing the Model-View-Controller (MVC) pattern allows for organized code management, dividing the application into models (data), views (UI), and controllers (logic). This organization facilitates better testability, ensuring that key functionalities, such as user authentication and analytics, are robust. Flutter is chosen for the Presentation Layer due to its reactive UI capabilities and cross-platform compatibility, providing a dynamic and engaging user experience while minimizing development time.
+
+Incorporating Firebase services in the Business Logic Layer offers secure user management through Firebase Authentication, which is essential for handling sensitive information in a marketplace environment. Additionally, Firebase Analytics tracks user interactions, providing insights into user behavior that help tailor content and features. Finally, the Repository Pattern in the Data Access Layer centralizes data management and abstracts underlying data sources
+
+
+# 6 Implement the proposed architectural design.
+
+Links to the implementations:
+| Implementation | Description |
+|----------------|-------------|
+| [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart) | Contains the implementation of user login functionality, including email/password authentication and Face ID integration. |
+| [Profile View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/profile_view.dart) | Displays user profile information and allows users to manage their account details. |
+| [Firebase Options](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/firebase_options.dart) | Contains Firebase configuration settings for the application, essential for enabling authentication features. |
+| [Main Application File](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/main.dart)| Contains The Main view of the app |
+
+# 7 Implement business questions (BQ).
+
+
+Links to the implementations:
+| Implementation | Description |
+|----------------|-------------|
+| [Login View](https://github.com/ISIS-3510-Mobiles/Flutter/blob/Checkpoint-Sprint-2/ecostyle/lib/views/login_view.dart) | Contains the registration of the time of the app and other statistics needed to fulfill BQ 2 Type 1 |
