@@ -33,7 +33,13 @@ https://github.com/user-attachments/assets/c1736e23-e6b5-44e5-9e0e-01aa01775c84
 
 https://github.com/user-attachments/assets/a8d1f221-6769-4289-9d24-d41f4b223234
 
+- Successful Registration Firebase:
 
+https://github.com/user-attachments/assets/e06ffc5c-f7fb-4257-bd86-f1ad910f407c
+
+- Failed Registration Firebase:
+
+https://github.com/user-attachments/assets/26d7097e-6ab1-4c78-a530-6f5a849b7ee3
 
 
 # 3 Design an analytics stack or pipeline (WIKI)
