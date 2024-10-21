@@ -28,7 +28,7 @@ For the **ReVanced Manager** app, memory management is essential to ensure optim
 #### b. Code Snippets and Explanation
 
 1. **State Management (Stacked)**:
-   - In the `PatchesSelectorView` code, the app uses the `ViewModelBuilder` from the Stacked package to manage the state of the view. It efficiently updates the UI only when necessary.
+   - In the `PatchesSelectorView` [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/patches_selector/patches_selector_view.dart), the app uses the `ViewModelBuilder` from the Stacked package to manage the state of the view. It efficiently updates the UI only when necessary.
    ```dart
    return ViewModelBuilder<PatchesSelectorViewModel>.reactive(
      onViewModelReady: (model) => model.initialize(),
