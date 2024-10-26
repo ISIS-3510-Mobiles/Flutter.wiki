@@ -59,8 +59,8 @@ Implementing a refresh feature allows users to manually trigger data updates, pr
 
 ## Anti-Patterns
 
-### Non-informative Exception Handling 
-   In both `initDio` and `clearAllCache`, exceptions are caught and printed without providing informative feedback, which can leave users unaware of the underlying issue:
+### Non-informative Error Handling 
+   In `initDio`, `changelog` and `clearAllCache`, exceptions are caught and printed without providing informative feedback, which can leave users unaware of the underlying issue:
 
    ```dart
    Dio initDio(String url) {
@@ -88,16 +88,21 @@ Implementing a refresh feature allows users to manually trigger data updates, pr
 * You can see this anti-pattern here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/services/download_manager.dart)
 
 * How to Reproduce:
-Trigger an exception by calling initDio with an invalid URL or by trying to clear the cache when no cache exists. For example, calling clearAllCache without any cached data can throw an exception.
+Trigger an exception by showing changelog where theres no conection or by trying to clear the cache when no cache exists. Here's the example for showing changelog where the app doesn't tell what's the error or even shows an exception.
+
+
+https://github.com/user-attachments/assets/226ba4bb-2c90-4977-ad32-3847572aa44f
+
+
 
 * Fix:
-Instead of just printing the exception, return an error message or throw a custom exception that provides more context. For example:
+Instead of just printing a generic exception or not saying anything at all like in this case, return an error message or show a custom exception message that provides more context. For example: There's currently no internet connection.
 
 * Why It’s Bad Practice:
 Non-informative error handling can lead to a poor user experience because users have no idea what went wrong or how to address it. This lack of clarity can lead to frustration and hinder app usability.
 
 ### Bad installation handling 
-The current implementation does not show clear error handling or user feedback for when an error occurs during the installation process. This can leave users confused about what went wrong.
+The current implementation does not show clear error handling or user feedback for when an error occurs during the installation process. It shows a generic error. This can leave users confused about what went wrong.
    ```dart
    if (model.hasErrors) {
      ScaffoldMessenger.of(context).showSnackBar(
@@ -111,7 +116,11 @@ Implement user notifications (e.g., using Snackbar) to inform users when errors 
 Provide more context or guidance on what users should do next when an error occurs.
 
 * How to Reproduce:
-Start the app and navigate to the InstallerView, then revoque permits of the app, run the install and observe that there is no visible indication or message displayed to the user regarding the error.
+Start the app and navigate to the InstallerView, then revoque permits of the app, run the install and observe that there is a generic error message displayed to the user.
+
+![image](https://github.com/user-attachments/assets/8e59f06f-ae36-4812-980d-e28a94e497fe)
+
+
 
 * Why It’s a Bad Practice:
 Failing to provide user feedback in the case of errors can lead to a frustrating user experience. Users may not understand what went wrong or how to rectify the issue, leading to decreased satisfaction with the app.
@@ -120,7 +129,7 @@ Failing to provide user feedback in the case of errors can lead to a frustrating
 * You can see this anti-pattern here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/installer/installer_view.dart)
 
 ### Dimmed UI Elements Confusion
-Using the dimming effect applied to the PatchSelectorCard, could imply that the card is disabled or unavailable, leading to frustration as they are still able to interact with it.
+Using the dimming effect applied to the PatchSelectorCard, could imply that the card is disabled or unavailable, leading to frustration as they are still able to interact with it. That's the case in the following example
 
    ```dart
    Opacity(
@@ -138,7 +147,10 @@ Using the dimming effect applied to the PatchSelectorCard, could imply that the 
 Use a clearer visual indicator (like a disabled state) and provide a message or tooltip to explain why the card is dimmed.
 
 * How to Reproduce:
-Observe the PatchSelectorCard when it’s dimmed and attempt to interact with it, then the dimming does not clearly indicate that the interaction is restricted, you may be unsure how to proceed.
+Observe the PatchSelectorCard when it’s dimmed and attempt to interact with it, then the dimming does not clearly indicate that the interaction is restricted, you may be unsure how to proceed. None of the grayed patches are available yet the user can still interact with them.
+
+![image](https://github.com/user-attachments/assets/554b3b8e-983a-4230-b898-7b3c1043d912)
+
 
 * Why It’s a Bad Practice:
 Dimming the PatchSelectorCard can mislead users into thinking it is disabled while still allowing interaction, causing frustration and confusion. A clearer visual indicator is needed to improve user understanding and experience.
