@@ -6,6 +6,147 @@ https://github.com/ReVanced
 
 ### 2. EC
 
+This section evaluates the Eventual Connectivity (ECn) strategies in the ReVanced app, highlighting effective approaches and identifying potential anti-patterns that impact user experience. Eventual Connectivity strategies help the app manage connectivity issues, but poor implementation can lead to anti-patterns that disrupt usability or cause confusion. Each identified anti-pattern is supported by screenshots or videos, with explanations on how to reproduce the issue, its impact on the user experience, and suggestions for improvement.
+
+## Eventual Connectivity (EC) Strategies
+
+### The use of DioCacheInterceptor and DefaultCacheManager 
+Is a good EC strategy to handle temporary connectivity issues by caching responses and files, allowing the app to access previously loaded data even when offline. However, there could be further improvements, such as adding custom logic to manage cached data expiration or to notify users when viewing potentially outdated information from the cache.
+   ```dart
+   Future<File> getSingleFile(String url) async {
+    return DefaultCacheManager().getSingleFile(
+        url,
+        headers: {
+            'User-Agent': _userAgent,
+        },
+      );
+    }
+```
+
+you can see this ec strategy here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/services/download_manager.dart)
+
+* How to Reproduce: simulate offline mode by disconnecting the device from the internet and then triggering the getSingleFile method with a URL that has been previously fetched. If the app successfully loads the cached data, it demonstrates that the caching mechanism is functioning correctly. 
+
+* Fix: Implementing cache expiration management would allow the app to determine how long cached data remains valid. Additionally, introducing user notifications to indicate when data may be outdated would help manage user expectations regarding the accuracy of the information displayed.
+
+* Why It’s Good Practice: utilizing caching mechanisms like DioCacheInterceptor and DefaultCacheManager is a good practice as it enables offline access to previously fetched data, improves application performance, and enhances responsiveness.
+
+
+### Refresh Indicator as EC Strategy
+
+The RefreshIndicator widget allows users to refresh the content, which is a good strategy to maintain eventual connectivity. This feature provides a means to fetch fresh data even if the app was offline initially.
+
+   ```dart
+        body: RefreshIndicator(
+        edgeOffset: 110.0,
+        displacement: 10.0,
+        onRefresh: () async => await model.forceRefresh(context),
+        child: CustomScrollView(
+          // ... slivers
+          ),
+         ),
+   ```
+
+you can see this ec strategy here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/home/home_view.dart)
+* How to Reproduce:
+Pull down to refresh the content when offline. The app should display a loading indicator and attempt to fetch the latest data when connectivity is restored.
+
+* Fix:
+Ensure that the forceRefresh method in the ViewModel properly handles network availability checks before attempting to refresh the data.
+
+* Why It’s Good Practice:
+Implementing a refresh feature allows users to manually trigger data updates, providing a better experience during connectivity issues. It empowers users to control their content refresh rather than relying on automatic updates that may fail.
+
+## Anti-Patterns
+
+### Non-informative Exception Handling 
+   In both `initDio` and `clearAllCache`, exceptions are caught and printed without providing informative feedback, which can leave users unaware of the underlying issue:
+
+   ```dart
+   Dio initDio(String url) {
+       var dio = Dio();
+       try {
+           dio = Dio(
+               BaseOptions(
+                   baseUrl: url,
+                   headers: {
+                       'User-Agent': _userAgent,
+                   },
+               ),
+           );
+       } on Exception catch (e) {
+           if (kDebugMode) {
+               print(e);
+           }
+       }
+
+       dio.interceptors.add(DioCacheInterceptor(options: _cacheOptions));
+       return dio;
+   }
+   ```
+
+* You can see this anti-pattern here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/services/download_manager.dart)
+
+* How to Reproduce:
+Trigger an exception by calling initDio with an invalid URL or by trying to clear the cache when no cache exists. For example, calling clearAllCache without any cached data can throw an exception.
+
+* Fix:
+Instead of just printing the exception, return an error message or throw a custom exception that provides more context. For example:
+
+* Why It’s Bad Practice:
+Non-informative error handling can lead to a poor user experience because users have no idea what went wrong or how to address it. This lack of clarity can lead to frustration and hinder app usability.
+
+### Bad installation handling 
+The current implementation does not show clear error handling or user feedback for when an error occurs during the installation process. This can leave users confused about what went wrong.
+   ```dart
+   if (model.hasErrors) {
+     ScaffoldMessenger.of(context).showSnackBar(
+       SnackBar(content: Text(t.installerView.errorMessage)),
+     );
+   }
+   ```
+
+* Potential Fix:
+Implement user notifications (e.g., using Snackbar) to inform users when errors occur or when the app is in a patching state.
+Provide more context or guidance on what users should do next when an error occurs.
+
+* How to Reproduce:
+Start the app and navigate to the InstallerView, then revoque permits of the app, run the install and observe that there is no visible indication or message displayed to the user regarding the error.
+
+* Why It’s a Bad Practice:
+Failing to provide user feedback in the case of errors can lead to a frustrating user experience. Users may not understand what went wrong or how to rectify the issue, leading to decreased satisfaction with the app.
+
+
+* You can see this anti-pattern here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/installer/installer_view.dart)
+
+### Dimmed UI Elements Confusion
+Using the dimming effect applied to the PatchSelectorCard, could imply that the card is disabled or unavailable, leading to frustration as they are still able to interact with it.
+
+   ```dart
+   Opacity(
+     opacity: model.dimPatchesCard() ? 0.5 : 1,
+     child: PatchSelectorCard(
+       onPressed: model.dimPatchesCard()
+           ? () => {}
+           : () => model.navigateToPatchesSelector(),
+     ),
+   ),
+
+   ```
+
+* Potential Fix:
+Use a clearer visual indicator (like a disabled state) and provide a message or tooltip to explain why the card is dimmed.
+
+* How to Reproduce:
+Observe the PatchSelectorCard when it’s dimmed and attempt to interact with it, then the dimming does not clearly indicate that the interaction is restricted, you may be unsure how to proceed.
+
+* Why It’s a Bad Practice:
+Dimming the PatchSelectorCard can mislead users into thinking it is disabled while still allowing interaction, causing frustration and confusion. A clearer visual indicator is needed to improve user understanding and experience.
+
+
+* You can see this anti-pattern here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/patcher/patcher_view.dart)
+
+
 ### 3.  Caching Strategie
 
 ### 4. Memory Management Strategies
