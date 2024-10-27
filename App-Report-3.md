@@ -159,7 +159,129 @@ Dimming the PatchSelectorCard can mislead users into thinking it is disabled whi
 * You can see this anti-pattern here: [code](https://github.com/ReVanced/revanced-manager/blob/main/lib/ui/views/patcher/patcher_view.dart)
 
 
-### 3.  Caching Strategie
+### 3.  Caching Strategies
+
+The caching strategies used in ReVanced are essential for optimizing data loading and enhancing overall performance, especially for repetitive tasks like loading images and network data. The caching strategies used in ReVanced Manager are detailed below.
+
+#### a. Caching Structures Used by ReVanced
+
+ReVanced Manager implements several caching structures, focusing on optimizing data retrieval and reducing network load. The main caching structures identified are:
+
+1. **flutter_cache_manager**  
+   This Flutter package provides a comprehensive cache solution for file and image storage, allowing network resources to be stored locally.  
+   **Location**: `ReVanced Manager pubspec.yaml`
+
+2. **Dio Cache Interceptor**  
+   Used in combination with the `dio` HTTP client, `dio_cache_interceptor` caches network responses. This allows recurring HTTP requests to retrieve data directly from the cache instead of making new calls.  
+   **Location**: `ReVanced Manager pubspec.yaml`
+
+3. **RAM for Temporary Storage**  
+   RAM is used to temporarily cache non-persistent data, such as UI configurations and API responses that do not need durable storage.  
+   **Location**: `ReVanced Manager` - any ViewModel state management file
+
+#### b. Code Snippets and Explanation
+
+1. **flutter_cache_manager**  
+   `flutter_cache_manager` is used to cache downloaded images and files, optimizing data usage and loading speed on mobile devices.
+   ```dart
+   import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+
+   Future<File> getSingleFile(String url) async {
+      return DefaultCacheManager().getSingleFile(
+        url,
+      headers: {
+         'User-Agent': _userAgent,
+       },
+     );
+   }
+
+   Stream<FileResponse> getFileStream(String url) {
+     return DefaultCacheManager().getFileStream(
+       url,
+       withProgress: true,
+       headers: {
+         'User-Agent': _userAgent,
+       },
+     );
+   }
+
+The method listed before is found in [download_manager.dart](https://github.com/ReVanced/revanced-manager/blob/0ce23d2d601a578ea1a5bf996ac2e66e71361c45/lib/services/download_manager.dart#L2). This method helps by caching one or multiple files locally, to allow resource reuse without requiring repeated downloads.
+
+2. **Dio Cache Interceptor**
+This interceptor enables caching of HTTP responses, allowing for quick retrieval of API data without multiple network requests.
+   ```dart
+   import 'package:dio/dio.dart';
+   import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
+   [...]
+   Dio initDio(String url) {
+     var dio = Dio();
+     try {
+       dio = Dio(
+         BaseOptions(
+           baseUrl: url,
+           headers: {
+             'User-Agent': _userAgent,
+           },
+         ),
+       );
+     } on Exception catch (e) {
+       if (kDebugMode) {
+         print(e);
+       }
+     }
+
+     dio.interceptors.add(DioCacheInterceptor(options: _cacheOptions));
+     return dio;
+   }
+
+The method before is found in [download_manager.dart](https://github.com/ReVanced/revanced-manager/blob/0ce23d2d601a578ea1a5bf996ac2e66e71361c45/lib/services/download_manager.dart#L2). This method allows that, as Network data is stored temporarily, repeated network calls fetch information from the cache. This is especially helpful for APIs with infrequent updates.
+
+3. **Memory Caching in ViewModels**
+In Flutter view models, temporary data such as UI configurations and values are stored in memory to reduce the load on persistent storage.
+   ```dart
+   import 'package:revanced_manager/ui/views/patcher/patcher_viewmodel.dart';
+   import 'package:revanced_manager/ui/views/patches_selector/patches_selector_viewmodel.dart';
+   [...]
+   class PatchOptionsViewModel extends BaseViewModel {
+     final ManagerAPI _managerAPI = locator<ManagerAPI>();
+     final String selectedApp =
+         locator<PatcherViewModel>().selectedApp!.packageName;
+     List<Option> options = [];
+     List<Option> savedOptions = [];
+     List<Option> modifiedOptions = [];
+
+     Future<void> initialize() async {
+       options = getDefaultOptions();
+       for (final Option option in options) {
+         final Option? savedOption = _managerAPI.getPatchOption(
+           selectedApp,
+           _managerAPI.selectedPatch!.name,
+           option.key,
+         );
+         if (savedOption != null) {
+           savedOptions.add(savedOption);
+         }
+       }
+       modifiedOptions = [
+         ...savedOptions,
+         ...options.where(
+           (option) => !savedOptions.any((sOption) => sOption.key == option.key),
+         ),
+       ];
+     }
+
+The method listed before is found in [patch_options_viewmodel.dart](https://github.com/ReVanced/revanced-manager/blob/0ce23d2d601a578ea1a5bf996ac2e66e71361c45/lib/ui/views/patch_options/patch_options_viewmodel.dart#L5). Temporary data such as user options selected are stored in memory, enabling quick access without needing persistent storage. This method lots of others ViewModels in ReVanced.
+
+#### c. Analysis of the Choice of Caching Structures
+The caching structures selected improve the performance of the ReVanced Manager app:
+
+- **flutter_cache_manager:** Ideal for managing images and files, reducing network load and improving app loading speeds on mobile devices.
+- **Dio Cache Interceptor:** This interceptor helps the app reduce repeated HTTP requests significantly, saving bandwidth and improving application responsiveness.
+- **Memory Caching in ViewModels:** This method is suitable for temporarily storing data that does not need persistence, such as configurations or UI values. RAM minimizes persistent cache use and ensures quick data retrieval.
+
+#### d. Analysis of Average Cache Storage
+The average cache storage in ReVanced Manager primarily depends on resources stored in `flutter_cache_manager` and the size of network responses cached in `dio_cache_interceptor`. On devices with storage constraints, cache usually occupies less than 50 MB, optimizing resource reuse without taking up significant space.
+
 
 ### 4. Memory Management Strategies
 
