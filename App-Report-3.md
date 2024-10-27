@@ -266,7 +266,7 @@ To avoid conflicts when accessing shared resources, resource locking is implemen
      return _lockMap[path]!.synchronized(() async {
        return await _dio.get(path);
      });
-   }```
+   }
 This method in particular is used in [github_api.dart](https://github.com/ReVanced/revanced-manager/blob/0ce23d2d601a578ea1a5bf996ac2e66e71361c45/lib/services/github_api.dart#L11) and is used in order to avoid conflicts when accessing shared resources.
 
 3. **Graphical Rendering Synchronization with Flutter (ViewRootImpl)**
@@ -275,15 +275,15 @@ Flutter code handling UI graphics employs ViewRootImpl to execute tasks on indep
 4. **Memory Leak Prevention in Concurrent Video Playback**
 In revanced-integrations, solutions are proposed to prevent memory buildup during video playback. 
    ```Dart
-   import java.util.concurrent.Executors
-   import java.util.concurrent.TimeUnit
+   import java.util.concurrent.Executors;
+   import java.util.concurrent.TimeUnit;
    object ResourceMappingPatch : ResourcePatch() {
-     private val resourceMappings = Collections.synchronizedList(mutableListOf<ResourceElement>())
+     private val resourceMappings = Collections.synchronizedList(mutableListOf<ResourceElement>());
 
-     private val THREAD_COUNT = Runtime.getRuntime().availableProcessors()
-     private val threadPoolExecutor = Executors.newFixedThreadPool(THREAD_COUNT)
+     private val THREAD_COUNT = Runtime.getRuntime().availableProcessors();
+     private val threadPoolExecutor = Executors.newFixedThreadPool(THREAD_COUNT);
      [...]
-   }```
+   }
 This method used is found in the [revanced-patches](https://github.com/ReVanced/revanced-patches/blob/3dedfbfd9216c4ec1cd1df545fb05359fd0af411/src/main/kotlin/app/revanced/patches/shared/misc/mapping/ResourceMappingPatch.kt#L6) location, and it may be used in order to prevent the amount of objects in memory to produce leaks by keeping a fixed size, optimizing system load.
 
 #### c. Functionalities Associated with Each Strategy
