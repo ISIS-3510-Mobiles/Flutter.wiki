@@ -229,3 +229,65 @@ For the **ReVanced Manager** app, memory management is essential to ensure optim
 By using these memory management strategies, **ReVanced Manager** ensures it remains efficient and responsive while keeping memory usage low and maintaining user data security.
 
 ### 5. Threading/concurrency Strategies
+
+Thread and concurrency management in ReVanced applications is very important for optimizing performance and enhancing the user experience while applying patches and handling the UI. Below are the concurrency strategies observed in the source code.
+
+#### a. Concurrency Strategies Used by ReVanced
+
+ReVanced applies various concurrency strategies, particularly in **ReVanced Manager** and **ReVanced Patcher** modules. Key strategies include:
+
+1. **Background Threading with Garbage Collection (GC) in Concurrent Tasks**  
+   To reduce UI impact, garbage collection (GC) runs in background threads. The `revanced-manager` code includes concurrent copying GC functions, which optimize memory without affecting the user experience.  
+
+2. **Resource Locking for Memory Synchronization**  
+   ReVanced uses locks to coordinate access to shared resources, such as in blocking garbage collection (blocking GC Alloc), ensuring threads do not conflict when releasing or modifying memory.  
+
+3. **Rendering Synchronization with Flutter in Separate Threads**  
+   In Flutter-built interfaces, separate threads manage rendering and graphic synchronization through functions like `ViewRootImpl`, allowing real-time graphic updates without UI performance degradation.  
+
+4. **Memory Leak Prevention in Concurrent Video Playback**  
+   During video playback, there is a concurrent usage of `pathBuilder` that can lead to memory leaks, which may be prevented by resetting shared objects to prevent memory accumulation.  
+
+#### b. Code Snippets and Explanation
+
+1. **Concurrent Garbage Collection (GC) in Background Threads**  
+In `revanced-manager`, concurrent copying GC runs to free memory in the background. The concurrent GC is implemented automatically by the Dart runtime and it's not needed for developers to manage this with explicit code. This background GC feature is used in order to process free memory without affecting the interface, optimizing the user experience.
+
+2. **Blocking Resource Lock for Memory Allocation**
+To avoid conflicts when accessing shared resources, resource locking is implemented in revanced-manager.
+   ```dart
+   import 'package:synchronized/synchronized.dart';
+   [...]
+   Future<Response> _dioGetSynchronously(String path) async {
+     // Create a new Lock for each path
+     if (!_lockMap.containsKey(path)) {
+       _lockMap[path] = Lock();
+     }
+     return _lockMap[path]!.synchronized(() async {
+       return await _dio.get(path);
+     });
+   }```
+This method in particular is used in [github_api.dart](https://github.com/ReVanced/revanced-manager/blob/0ce23d2d601a578ea1a5bf996ac2e66e71361c45/lib/services/github_api.dart#L11) and is used in order to avoid conflicts when accessing shared resources.
+
+3. **Graphical Rendering Synchronization with Flutter (ViewRootImpl)**
+Flutter code handling UI graphics employs ViewRootImpl to execute tasks on independent rendering threads. Just like the concurrent GC, this method is already implemented within the Dart runtime and there's no explicit code. This solution helps to keep graphical operations on separate threads which keeps the UI responsive, even when handling complex graphics.
+
+4. **Memory Leak Prevention in Concurrent Video Playback**
+In revanced-integrations, solutions are proposed to prevent memory buildup during video playback. 
+   ```Dart
+   import java.util.concurrent.Executors
+   import java.util.concurrent.TimeUnit
+   object ResourceMappingPatch : ResourcePatch() {
+     private val resourceMappings = Collections.synchronizedList(mutableListOf<ResourceElement>())
+
+     private val THREAD_COUNT = Runtime.getRuntime().availableProcessors()
+     private val threadPoolExecutor = Executors.newFixedThreadPool(THREAD_COUNT)
+     [...]
+   }```
+This method used is found in the [revanced-patches](https://github.com/ReVanced/revanced-patches/blob/3dedfbfd9216c4ec1cd1df545fb05359fd0af411/src/main/kotlin/app/revanced/patches/shared/misc/mapping/ResourceMappingPatch.kt#L6) location, and it may be used in order to prevent the amount of objects in memory to produce leaks by keeping a fixed size, optimizing system load.
+
+#### c. Functionalities Associated with Each Strategy
+- **Concurrent Garbage Collection (GC):** Optimizes memory usage during intensive operations without blocking the interface, maintaining application performance.
+- **Blocking Resource Lock:** Ensures synchronization in tasks that access shared memory, avoiding conflicts over resources.
+- **Graphical Rendering Synchronization:** Guarantees that graphical updates do not slow down the UI, especially useful in Flutter-built interfaces.
+- **Memory Leak Prevention in Video Playback:** Minimizes memory usage during video playback, avoiding slowdowns and performance issues.
