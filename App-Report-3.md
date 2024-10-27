@@ -4,6 +4,8 @@
 ### 1. Repo Link
 https://github.com/ReVanced
 
+For all of the videos listed in the report, you may access them through the following link: [App Report 3 - Wiki](https://github.com/ISIS-3510-Mobiles/Flutter/wiki/App-Report-3)
+
 ### 2. EC
 
 This section evaluates the Eventual Connectivity (ECn) strategies in the ReVanced app, highlighting effective approaches and identifying potential anti-patterns that impact user experience. Eventual Connectivity strategies help the app manage connectivity issues, but poor implementation can lead to anti-patterns that disrupt usability or cause confusion. Each identified anti-pattern is supported by screenshots or videos, with explanations on how to reproduce the issue, its impact on the user experience, and suggestions for improvement.
