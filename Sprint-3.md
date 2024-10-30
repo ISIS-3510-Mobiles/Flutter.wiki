@@ -197,7 +197,15 @@ Note: the app only lets the user update the password after reconnecting if the o
 - Question: "How important is it for users to add a profile photo?"
 
 Type: Type 2 (Descriptive Analysis)
-Context: Understanding the importance of profile customization, such as adding a profile photo, can help enhance user engagement and personalization features. This knowledge allows us to prioritize features that contribute to user satisfaction and retention.
+Context: Understanding the significance of profile customization—such as adding a profile photo—enables us to assess its impact on user engagement, satisfaction, and the perceived value of personalization within the app. Adding a profile photo allows users to express themselves and can lead to a more personalized user experience. Researching this feature helps prioritize elements that enhance user engagement and satisfaction, which are essential for fostering long-term retention and user loyalty.
+
+Implementation: Users can currently upload a profile photo using either their camera or gallery, giving them flexibility and control over their profile appearance. This functionality promotes a more interactive and personalized experience, aligning with the app’s goals of fostering connection and trust within the user community.
+
+
+
+https://github.com/user-attachments/assets/1c8f87e0-67a8-4622-b56f-e21812945c5a
+
+
 
 - Question: " "
 
