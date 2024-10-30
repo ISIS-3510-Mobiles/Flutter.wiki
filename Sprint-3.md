@@ -194,7 +194,7 @@ Note: the app only lets the user update the password after reconnecting if the o
 
 # 3. 3 Business Questions
 
-- Question: "How important is it for users to add a profile photo?"
+- Question: "How important is it for users to customize the profile?"
 
 Type: Type 2 (Direct User Experience Improvement):
 Context: Understanding the significance of profile customization—such as adding a profile photo—enables us to assess its impact on user engagement, satisfaction, and the perceived value of personalization within the app. Adding a profile photo allows users to express themselves and can lead to a more personalized user experience. Researching this feature helps prioritize elements that enhance user engagement and satisfaction, which are essential for fostering long-term retention and user loyalty.
