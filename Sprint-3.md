@@ -201,6 +201,8 @@ Context: Understanding the significance of profile customization—such as addin
 
 Implementation: Users can currently upload a profile photo using either their camera or gallery, giving them flexibility and control over their profile appearance. This functionality promotes a more interactive and personalized experience, aligning with the app’s goals of fostering connection and trust within the user community.
 
+Answering the Question: The importance of this feature can be assessed by analyzing how many users add profile photos and whether users with profile photos show higher engagement metrics—such as more frequent app visits or interactions with others. This information would suggest that visual personalization features, like profile photos, have a positive influence on user satisfaction and retention. Additionally, by providing options to upload a photo from the camera or gallery, we meet users' preferences for customization, making it easier and more appealing for them to engage deeply with the app.
+
 
 
 https://github.com/user-attachments/assets/1c8f87e0-67a8-4622-b56f-e21812945c5a
