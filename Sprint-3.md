@@ -104,6 +104,94 @@ Phone Number Validation
 
 # 2. Eventual Connectivity Solutions
 
+### Implementation in the Login and Register View
+
+The app is designed to manage situations where network connectivity is intermittent or unavailable. This approach aims to ensure a smooth user experience by providing clear feedback during network disruptions. Below are the eventual connectivity scenarios identified and how the app handles them:
+
+1. **No Internet Connection:**
+   - If the app detects that there is no network connection, it immediately displays a message indicating that the network is unreachable. This prevents the app from attempting a server request when connectivity is unavailable.
+   
+2. **Network Timeout:**
+   - If the server does not respond within a set timeframe, the app will display an error message stating, "Network error (such as timeout, interrupted connection, or unreachable host) has occurred." This timeout mechanism avoids prolonged waiting times for users and informs them of the issue clearly.
+
+3. **Interrupted Connection:**
+   - In cases where the network connection is interrupted (e.g., switching from Wi-Fi to mobile data or sudden signal loss), the app catches the interruption and provides an error message. This message lets users know that connectivity was lost and prompts them to retry the action.
+
+4. **Unreachable Host:**
+   - If the app cannot connect to the authentication server (e.g., due to server downtime or incorrect server configuration), users receive the message, "Network error (such as timeout, interrupted connection, or unreachable host) has occurred." This helps users understand the nature of the problem and encourages them to try again later.
+
+https://github.com/user-attachments/assets/db5c2e3f-1eba-4301-b7ee-f5aa4d7099a7
+
+
+### Implementation in the Update Info View
+
+With recent updates to the `UpdateInfoView`, a connectivity check has been added to improve error management during network disruptions. Before attempting to update user information, the app now verifies internet connectivity, helping prevent data loss and ensuring a smoother user experience.
+
+#### Key Functionalities:
+- **Connectivity Check Before Update**:
+  - The app uses the `connectivity_plus` package to monitor the user’s internet status.
+  - If there is no internet connection, an error message is displayed, and the update process is halted.
+  
+- **Error Handling and Feedback**:
+  - If connectivity is lost during an update, a message informs the user of the issue, providing clear guidance to check the connection or retry.
+
+#### Code Snippet:
+
+```dart
+// Method to check connectivity before update
+Future<bool> _checkConnectivity() async {
+  var connectivityResult = await Connectivity().checkConnectivity();
+  if (connectivityResult == ConnectivityResult.none) {
+    _showErrorMessage('No internet connection. Please check your network and try again.');
+    return false;
+  }
+  return true;
+}
+
+// Method to update user info with connectivity check
+Future<void> _updateUserInfo() async {
+  if (!await _checkConnectivity()) return;
+
+  // Proceed with update if connected...
+}
+
+```
+
+https://github.com/user-attachments/assets/dc2bbdb6-9ed7-4842-b026-f1e84aef1b0e
+
+### Implementation in the Change Password View
+
+The `ChangePasswordView` has been designed to enhance user experience during network connectivity issues. This implementation includes a connectivity check to prevent errors when users attempt to change their passwords without internet access. The app provides feedback through informative messages to guide users throughout the process.
+
+#### Key Functionalities:
+- **Connectivity Check Before Password Change**:
+  - The app uses the `connectivity_plus` package to monitor the user’s internet status before proceeding with the password change operation.
+  - If there is no internet connection, an error message is displayed, preventing any attempts to change the password.
+
+- **Error Handling and Feedback**:
+  - If the connection is lost during the password change process, the app provides a relevant error message, ensuring users understand the reason for the failure.
+  - Users receive feedback if the new password and confirmation do not match or if the new password does not meet the defined security criteria.
+
+#### Code Snippet:
+
+```dart
+// Method to check internet connection
+Future<bool> _checkInternetConnection() async {
+  var connectivityResult = await Connectivity().checkConnectivity();
+  if (connectivityResult == ConnectivityResult.none) {
+    _showErrorMessage('No internet connection. Please try again later.');
+    return false;
+  }
+  return true;
+}
+```
+
+
+https://github.com/user-attachments/assets/5941c11d-6ff1-433d-aaa3-0d83a46b3554
+
+Note: the app only lets the user update the password after reconnecting if the original login was done very recently. Otherwise it will ask the user to log in again. This is done to add a protection layer but also find a compromise between usability and safety.  
+
+
 # 3. 3 Business Questions
 
 - Question: "How important is it for users to add a profile photo?"
