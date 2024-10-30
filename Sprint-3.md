@@ -199,13 +199,13 @@ Note: the app only lets the user update the password after reconnecting if the o
 Type: Type 2 (Descriptive Analysis)
 Context: Understanding the importance of profile customization, such as adding a profile photo, can help enhance user engagement and personalization features. This knowledge allows us to prioritize features that contribute to user satisfaction and retention.
 
-- Question: "How important is it for users to add a profile photo?"
+- Question: " "
 
 Type: 
 Context: 
 
 
-- Question: "How important is it for users to add a profile photo?"
+- Question: " "
 
 Type: 
 Context: 
