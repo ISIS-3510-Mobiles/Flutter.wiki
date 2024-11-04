@@ -444,6 +444,8 @@ The development of the local storage solution for the cart in the EcoStyle appli
 
 # 6. Implemented EC
 
+Each feature has EC implemented, for further information check each feature
+
 # 7. Caching strategy
 
 ## Caching in LoginView
@@ -561,6 +563,8 @@ By caching user data locally, the app can quickly retrieve user profile informat
 
 # 8. How we shared our implementation
 
+This part was relatively simple, we reviewed each others pull requests and saw what each member implemented
+
 # 9. Deliverable
 
 ## a. List of features (including sprint 2 features)
@@ -589,7 +593,7 @@ By caching user data locally, the app can quickly retrieve user profile informat
 
 * Multi-threading ...
 
-* Local storage...
+* Local storage for the cart feature, so that it can use EC strategies to maintain functionality while the app is offline
 
 * Caching Strategy such as, specific caching mechanisms that are utilized in the Login and the Profile views for managing user sessions and data securely and defectively.
 
@@ -604,6 +608,47 @@ Type: Type 2 (Direct User Experience Improvement):
 
 Users can update their profile images by invoking the _changeProfileImage method, which allows users to select an image from either the camera or gallery and subsequently uploads it to Firebase Storage. The profile image's URL is then updated in Firestore, and the user is notified of the successful upload through a Snackbar message. Additionally, the app tracks the number of times a user updates their profile picture to enhance engagement analytics. 
 
+## Question: "How frequently do users engage with the sustainability tracking feature, and what patterns can be observed in terms of user interaction over time?"
+
+**Type**: Type 2 (Direct User Experience Improvement)
+
+**Context**: Understanding how frequently users interact with the sustainability tracking feature is crucial for enhancing user engagement and reinforcing EcoStyle’s mission. By tracking user interaction patterns, we can identify peak usage times, user preferences, and areas for improvement. This analysis helps ensure that the sustainability tracking feature remains accessible and relevant, ultimately encouraging users to integrate sustainable practices into their lives.
+
+To define a data analysis pipeline for understanding user engagement with the sustainability tracking feature in EcoStyle, we can outline the following key steps. This pipeline encompasses data collection, processing, analysis, and reporting, ensuring a comprehensive approach to deriving insights from user interactions.
+
+### Data Analysis Pipeline for User Engagement with Sustainability Tracking
+
+1. **Data Collection**
+   - **User Interaction Logging**: Implement logging of user interactions with the sustainability tracking feature. This includes timestamps for each action taken (e.g., logging an eco-friendly activity, accessing the feature, etc.), as well as the type of activity logged (e.g., recycling, using public transport).
+   - **Profile Data**: Collect relevant user profile data, such as user ID, profile customization (e.g., profile photo), and user preferences.
+   - **External Data Sources**: Gather contextual data, such as seasonal trends or environmental campaigns that may influence user engagement.
+
+2. **Data Storage**
+   - **Database Setup**: Store the collected data in a structured format in a database (e.g., Firebase Firestore). Create collections for user interactions, user profiles, and contextual data.
+   - **Data Organization**: Ensure that data is organized by user ID and date to facilitate easy querying and retrieval for analysis.
+
+3. **Data Processing**
+   - **Data Cleaning**: Remove duplicates, handle missing values, and ensure consistency in data formats. Validate that all logged interactions align with the intended activity types.
+   - **Data Transformation**: Aggregate user interactions over specified time frames (daily, weekly, monthly) to create summary metrics. This may include counts of actions taken, unique users, and session lengths.
+
+4. **Data Analysis**
+   - **Descriptive Analytics**: Calculate key metrics such as:
+     - Daily, weekly, and monthly engagement rates.
+     - Average number of interactions per user.
+     - Trends in user engagement over time (e.g., identifying peak usage times).
+   - **Segmentation Analysis**: Analyze engagement patterns based on user demographics or profile customization (e.g., users with profile photos vs. those without).
+   - **Behavioral Analysis**: Investigate correlations between specific actions (e.g., receiving notifications, peer sharing) and spikes in engagement. Use A/B testing to assess the impact of any new features or enhancements.
+
+5. **Visualization**
+   - **Dashboard Creation**: Develop dashboards to visualize key metrics and trends over time. Use charts and graphs to make insights accessible and easily interpretable for stakeholders.
+   - **User Engagement Reports**: Create visual reports that highlight engagement patterns, user segments, and any correlations identified during the analysis.
+
+6. **Reporting and Feedback Loop**
+   - **Present Findings**: Share insights with relevant stakeholders (e.g., product team, marketing team) to inform decision-making and feature enhancements.
+   - **Iterative Improvement**: Gather feedback on the findings and incorporate user suggestions for feature enhancements, ensuring the sustainability tracking feature remains relevant and engaging.
+   - **Monitor Changes**: Continuously track the impact of implemented changes on user engagement to evaluate the effectiveness of new strategies.
+
+By following this pipeline, EcoStyle can effectively analyze user engagement with the sustainability tracking feature, identify areas for improvement, and enhance the overall user experience.
 
 ## c. Eventual Connectivity
 
