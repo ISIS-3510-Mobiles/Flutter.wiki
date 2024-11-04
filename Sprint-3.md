@@ -376,8 +376,6 @@ By caching user data locally, the app can quickly retrieve user profile informat
 
 * Eventual Connectivity Solutions such as, handle scenarios for no internet connection, network timeout, interrupted connections, and unreachable hosts with appropriate error messages. Added connectivity check before updating user information to prevent errors during network disruptions. Connectivity checks implemented to ensure password changes only occur with a stable internet connection, with appropriate user feedback.
 
-* Investigating the significance of profile customization, such as the ability to add a profile photo, and its impact on user engagement and satisfaction.
-
 * Users can upload profile photos via camera or gallery, with metrics being tracked to assess the effectiveness of this feature. Also, this is another use of a sensor on the phone. 
 
 * Multi-threading ...
