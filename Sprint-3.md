@@ -382,6 +382,8 @@ By caching user data locally, the app can quickly retrieve user profile informat
 
 * Multi-threading ...
 
+* Local storage...
+
 * Caching Strategy such as, specific caching mechanisms that are utilized in the Login and the Profile views for managing user sessions and data securely and defectively.
 
 
