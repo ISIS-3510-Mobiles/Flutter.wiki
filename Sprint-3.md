@@ -279,6 +279,16 @@ Imagen de perfil: Al actualizar la imagen de perfil, también se almacena la URL
 
 ## b. BQS for this sprint with pipeline
 
+- Question: "How important is it for users to customize the profile?"
+
+Type: Type 2 (Direct User Experience Improvement):
+
+<img width="573" alt="image" src="https://github.com/user-attachments/assets/4484e7bb-de18-477d-bb26-00154bda1fd4">
+
+The pipeline begins with User Interaction, where users are prompted to upload a profile photo, either from their camera or their device's gallery. This feature empowers users to personalize their profiles, enhancing their connection and engagement with the app. Once a photo is uploaded, the Image Upload Tracking component records this event through the _changeProfileImage method, which updates the photo's URL in Firestore. This mechanism not only tracks the upload but also establishes a foundation for measuring user engagement and satisfaction.
+
+Following the upload, Stateful Updates and Visual Feedback ensure that users receive immediate confirmation of their action. This feedback is crucial for creating a seamless user experience, encouraging users to continue personalizing their profiles. Subsequently, Interaction Monitoring takes place, in the Firebase Firestore where the uploaded profile photo's URL and other relevant profile data is stored. This allows the application to perform queries that analyze user interactions. The UI Engagement stage evaluates how many users engage with the photo upload feature, offering options to upload images easily. Finally, the Engagement Analysis phase compares engagement metrics between users who have uploaded a profile photo and those who haven't, leading to a detailed evaluation of the Importance of Customization. This analysis helps to understand the correlation between profile personalization and user satisfaction, engagement, and retention in the app.
+
 ## c. Eventual Connectivity
 
 ## d. Local storage
