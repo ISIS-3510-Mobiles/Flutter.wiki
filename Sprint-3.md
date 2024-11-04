@@ -6,10 +6,17 @@ In Sprint 3, the team focused on implementing all the features from Sprint 2, sp
 During the oral exam, the primary feedback highlighted the need for improved validation on user input in the text box fields within the login, register, and profile views. The key points of feedback were:
 - Implement limitations on user input to prevent invalid data entries, such as names composed entirely of spaces or other inappropriate formats.
 
+On the written feedback received we are going to generate a cleaner wiki structure and use all the repository tools such as labels and milestones
+
 ## Features Implemented
+- Register validation
+- Cart local Storage
+- 
+
 To address the feedback, the team enhanced the validation logic for user inputs in the following areas:
 
-1. **Email Validation**
+### a. Validations
+ **Email Validation**
 - The team added a regex pattern to ensure the email format is valid and does not contain spaces.
 - Error message: "Invalid email format. Please enter a valid email address."
    ```dart
@@ -27,7 +34,7 @@ To address the feedback, the team enhanced the validation logic for user inputs 
 <img src="https://github.com/user-attachments/assets/4b09905c-6fb4-43f2-acbe-2b03c1a99208" alt="image" width="400px">
 
 
-2. **Password Validation**
+#### **Password Validation**
 
 - The team ensured that the password meets specific criteria: minimum length, inclusion of uppercase and lowercase letters, digits, special characters, and no spaces.
 - Error message: "Password must be at least 8 characters long and include uppercase, lowercase, a digit, and a special character without spaces."
@@ -46,8 +53,7 @@ To address the feedback, the team enhanced the validation logic for user inputs 
 
 <!-- HTML approach to resize the image -->
 <img src="https://github.com/user-attachments/assets/55d032e4-c62f-46e3-93bd-064eb8842de2" alt="image" width="400px">
-
-Name Validation
+#### Name Validation
 
 - The team implemented a regex to ensure names consist only of letters and spaces, and that they are between 2 and 50 characters long.
 - Error message: "Name should only contain letters and spaces, and be between 2 and 50 characters."
@@ -65,7 +71,7 @@ Name Validation
 <!-- HTML approach to resize the image -->
 <img src="https://github.com/user-attachments/assets/356213be-93b8-4d04-8c87-ba175eb3253d" alt="image" width="400px">
 
-Address Validation
+#### Address Validation
 
 - The team ensured that addresses are between 5 and 100 characters and do not consist solely of numbers.
 - Error message: "Address must be between 5 and 100 characters and not contain only numbers."
@@ -84,7 +90,7 @@ Address Validation
 <!-- HTML approach to resize the image -->
 <img src="https://github.com/user-attachments/assets/aef8c2ec-1ed9-470d-b5ee-7de35707a3d2" alt="image" width="400px">
 
-Phone Number Validation
+#### Phone Number Validation
 
 - The team ensured phone numbers are 10 digits long and do not start with zero.
 - Error message: "Phone number should be 10 digits long and cannot start with 0."
@@ -102,7 +108,14 @@ Phone Number Validation
 <!-- HTML approach to resize the image -->
 <img src="https://github.com/user-attachments/assets/9ee8b381-7477-46ed-a896-268fdb563918" alt="image" width="400px">
 
-# 2. Eventual Connectivity Solutions
+### b. Local storage
+In the development of the EcoStyle application, Hive has been implemented as the local storage solution for managing cart items. Hive is a lightweight and efficient key-value database that enables fast data retrieval and storage, making it ideal for mobile applications. By utilizing Hive, we ensure that users can seamlessly add, remove, and view items in their cart, even when the app is closed or offline. This persistence enhances the user experience, as it allows them to return to their previous shopping sessions without losing their selections.
+
+The integration of Hive provides several advantages, including speed and efficiency. Its asynchronous operations enable smooth interactions without blocking the UI thread, ensuring a responsive application. Additionally, the structured data model allows for easy management of cart items, including attributes such as item ID, title, price, and quantity. This structured approach not only facilitates data integrity but also streamlines the process of syncing data with the cloud when connectivity is available.
+
+Overall, the use of Hive for local storage in the EcoStyle app enhances functionality and user satisfaction. It allows users to have full control over their cart items while providing a reliable offline experience. This implementation, combined with eventual connectivity strategies, ensures that users can access their cart consistently and conveniently, whether they are online or offline.
+
+## 2. Eventual Connectivity Solutions
 
 ### Implementation in the Login and Register View
 
@@ -191,6 +204,67 @@ https://github.com/user-attachments/assets/5941c11d-6ff1-433d-aaa3-0d83a46b3554
 
 Note: the app only lets the user update the password after reconnecting if the original login was done very recently. Otherwise it will ask the user to log in again. This is done to add a protection layer but also find a compromise between usability and safety.  
 
+### Implementation in the Cart Screen
+
+In the Cart Screen, the implementation of eventual connectivity solutions is crucial for maintaining a seamless shopping experience. Users often interact with their cart while making purchasing decisions, so ensuring that they are aware of any connectivity issues is paramount. The following key functionalities have been integrated to enhance the user experience in this area:
+
+#### Key Functionalities:
+- **Real-Time Connectivity Monitoring**:
+  - Similar to other views, the app employs the `connectivity_plus` package to continuously monitor the internet connection status. This allows for real-time feedback if the user's connection changes while they are interacting with their cart.
+  
+- **Error Handling for Cart Actions**:
+  - If the user attempts to perform actions such as adding, removing, or checking out items while offline, a clear error message is displayed. For example, if the user tries to check out without an internet connection, they receive a message like, "Unable to proceed with checkout. Please check your internet connection."
+  
+- **Retry Mechanism**:
+  - Users are presented with an option to retry the action once they regain connectivity. This feature encourages users to stay engaged and attempt their actions again without manually navigating through the app.
+
+- **Graceful Degradation**:
+  - When the connection is lost, the app allows users to continue using the cart functionalities that do not require immediate network access. For instance, users can still view their cart items, but they will be informed that actions requiring network access are temporarily unavailable.
+
+#### Code Snippet:
+
+```dart
+// Method to check connectivity in Cart Screen
+Future<void> _handleCartAction(Function cartAction) async {
+  if (await _checkConnectivity()) {
+    cartAction();
+  } else {
+    _showErrorMessage('No internet connection. Please check your network and try again.');
+  }
+}
+
+// Example of checking out with connectivity check
+void _checkout() async {
+  await _handleCartAction(() {
+    // Proceed with checkout logic
+  });
+}
+```
+
+### Implementation in the Checkout View
+
+The Checkout View is critical for finalizing user purchases, making it essential to manage connectivity effectively during this process. Given that payment processing requires a stable internet connection, the following functionalities have been implemented to address potential connectivity issues:
+
+#### Key Functionalities:
+- **Pre-Checkout Connectivity Check**: Before initiating the checkout process, the app checks for internet connectivity. If there is no connection, the user is informed that they need to reconnect to complete their purchase. This prevents unnecessary attempts to process a transaction that would ultimately fail.
+
+- **Feedback for Interrupted Transactions**: If the internet connection is lost during the checkout process, an error message is displayed to the user, clearly indicating the disruption and suggesting they try again once the connection is restored. This keeps users informed about the status of their transaction and reduces frustration.
+
+- **Confirmation of Successful Transactions**: Upon successful checkout, users receive a confirmation message along with details of their order. In the event of a connection failure during this confirmation step, users can retry and access their order summary once online.
+
+### Implementation in the Sustainability View
+
+The Sustainability View aims to educate users about eco-friendly practices and the environmental impact of their purchases. Maintaining connectivity in this view is crucial for providing up-to-date information and resources.
+
+#### Key Functionalities:
+- **Dynamic Content Loading**: The app checks for connectivity before loading dynamic content, such as sustainability articles or product impacts. If the user is offline, the app can either load cached data or display a message indicating that they are offline and should reconnect to access full content.
+
+- **Error Handling for Resource Access**: If the user attempts to access external resources or articles while offline, an error message will inform them of the connectivity issue. This ensures that users are aware of the limitations while navigating the Sustainability View.
+
+- **Cached Resources for Offline Access**: The app retains key sustainability resources in local storage (using Hive) to allow users to access important information even when offline. This feature promotes continuous learning and engagement with sustainability topics.
+
+
+
 
 # 3. 3 Business Questions
 
@@ -217,10 +291,25 @@ https://github.com/user-attachments/assets/1c8f87e0-67a8-4622-b56f-e21812945c5a
 
 
 
-- Question: " "
+## Question: "How frequently do users engage with the sustainability tracking feature, and what patterns can be observed in terms of user interaction over time?"
 
-Type: 
-Context: 
+**Type**: Type 2 (Direct User Experience Improvement)
+
+**Context**: Understanding how frequently users interact with the sustainability tracking feature is crucial for enhancing user engagement and reinforcing EcoStyle’s mission. By tracking user interaction patterns, we can identify peak usage times, user preferences, and areas for improvement. This analysis helps ensure that the sustainability tracking feature remains accessible and relevant, ultimately encouraging users to integrate sustainable practices into their lives.
+
+**Implementation**: The sustainability tracking feature allows users to log their eco-friendly actions, such as recycling, using public transport, or purchasing sustainable products. Data is stored in Firebase Firestore, enabling real-time tracking and retrieval of user interactions. The feature is designed to provide users with a visual representation of their sustainability efforts, including progress bars and impact metrics.
+
+**The Analysis**:
+
+- **Engagement Metrics**: By monitoring the frequency of user interactions with the sustainability tracking feature, we can calculate metrics such as daily, weekly, and monthly usage rates. This data provides insights into how often users log their activities and can highlight trends in user engagement over time.
+
+- **Patterns Over Time**: Analyzing the logged data can reveal patterns, such as seasonal spikes in activity or increased engagement after specific app updates or campaigns. Identifying these patterns helps tailor promotional efforts and content to keep users motivated and engaged.
+
+- **User Feedback and Interaction Quality**: Collecting qualitative feedback from users about their experience with the sustainability tracking feature can highlight usability issues or desired enhancements. Integrating user suggestions can improve the interface, making it easier for users to track their actions and understand their impact.
+
+- **Motivational Triggers**: Understanding what prompts users to engage with the feature—such as reminders, social sharing options, or gamification elements—can inform future enhancements. Analyzing whether users engage more after receiving notifications or seeing their peers' activities can lead to improved strategies for fostering community and connection.
+
+By leveraging this analysis, we can assess the sustainability tracking feature's effectiveness in driving user engagement and align it with EcoStyle’s mission, ultimately fostering a deeper connection with users and enhancing their overall experience.
 
 
 - Question: " "
@@ -232,6 +321,126 @@ Context:
 # 4. Multi-threading
 
 # 5. Local Storage
+
+
+## Objectives
+
+- **Offline Access**: Enable users to view and manage their cart items without an internet connection.
+- **Data Persistence**: Ensure that cart items remain available across app restarts and user sessions.
+- **Performance Improvement**: Reduce the need for frequent network requests, improving app responsiveness and performance.
+
+## Technology Stack
+
+The following technologies were chosen for implementing the local storage solution:
+
+- **Flutter Framework**: The primary framework for building the application.
+- **Hive**: A lightweight and fast key-value database for Flutter, chosen for its performance and ease of use.
+
+## Implementation
+
+### Step 1: Setting Up Hive
+
+1. **Dependencies**: Added Hive as a dependency in the `pubspec.yaml` file:
+
+   ```yaml
+   dependencies:
+     hive: ^2.1.0
+     hive_flutter: ^2.1.0
+   ```
+
+2. **Initialization**: Initialized Hive in the main function of the app:
+
+   ```dart
+   void main() async {
+     WidgetsFlutterBinding.ensureInitialized();
+     await Hive.initFlutter();
+     runApp(MyApp());
+   }
+   ```
+
+### Step 2: Creating Models
+
+Developed a `CartItem` model to represent the items stored in the cart. This model includes fields like `id`, `title`, `price`, and `quantity`.
+
+```dart
+import 'package:hive/hive.dart';
+
+part 'cart_item.g.dart';
+
+@HiveType(typeId: 0)
+class CartItem {
+  @HiveField(0)
+  final String id;
+
+  @HiveField(1)
+  final String title;
+
+  @HiveField(2)
+  final double price;
+
+  @HiveField(3)
+  final int quantity;
+
+  CartItem({
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.quantity,
+  });
+}
+```
+
+### Step 3: Implementing Local Storage Logic
+
+Created a `CartService` class responsible for managing the cart's local storage. This class includes methods for adding, removing, and retrieving cart items.
+
+```dart
+class CartService {
+  final Box<CartItem> _cartBox;
+
+  CartService() : _cartBox = Hive.box<CartItem>('cart');
+
+  void addItem(CartItem item) {
+    _cartBox.put(item.id, item);
+  }
+
+  void removeItem(String id) {
+    _cartBox.delete(id);
+  }
+
+  List<CartItem> getCartItems() {
+    return _cartBox.values.toList();
+  }
+}
+```
+
+### Step 4: Integrating with UI
+
+Updated the checkout screen and cart view to utilize the `CartService` for displaying cart items. This integration allows users to interact with their cart data seamlessly.
+
+- **Adding Items**: When users add items to the cart, the `addItem` method of `CartService` is called.
+- **Displaying Cart**: The app retrieves the cart items using `getCartItems` to display them in the UI.
+
+### Step 5: Testing
+
+Conducted thorough testing of the local storage solution to ensure:
+
+- Data persistence: Cart items remain available after app restarts.
+- Functionality: All cart operations (add, remove, view) perform correctly.
+- Performance: The app maintains responsiveness when accessing cart data.
+
+## Results
+
+The implementation of the local storage solution using Hive has successfully met the project's objectives. Users can now add items to their cart, which persist across app sessions, enhancing the overall user experience. The app's performance has improved due to reduced reliance on network calls.
+
+## Conclusion
+
+The development of the local storage solution for the cart in the EcoStyle application demonstrates the effectiveness of using Hive for data persistence in Flutter apps. The successful implementation has contributed to a more robust and user-friendly experience, fulfilling the initial project requirements.
+
+## Future Work
+
+- **Cloud Sync**: Explore options for synchronizing local cart data with a backend server to enable cross-device access.
+- **Enhanced User Features**: Implement features like saving favorite items and viewing purchase history.
 
 # 6. Implemented EC
 
