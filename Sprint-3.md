@@ -240,35 +240,117 @@ Context:
 
 # 7. Caching strategy
 
-Login view
+## Caching in LoginView
 
+In the LoginView class, caching is primarily managed through the use of the Flutter Secure Storage package. This mechanism provides a secure way to store sensitive user data, such as email addresses and passwords. Here's how caching is implemented in various parts of the code:
+
+1. Storing User Credentials
+
+https://github.com/user-attachments/assets/07c25c3e-4444-493e-b663-774843f3570a
+
+When a user logs in successfully, their email and password are securely stored for future use. The following lines handle this caching:
+
+```dart
+// Store user email and password securely
+await secureStorage.write(key: 'userEmail', value: email);
+if (password != null) {
+  await secureStorage.write(key: 'userPassword', value: password!); // Save the password securely
+}
+```
+
+2. Retrieving Cached Data
+
+When the LoginView initializes, the app attempts to load any previously cached email address. This is done in the initState method through the _loadEmail function:
+
+```dart
   Future<void> _loadEmail() async {
-    final prefs = await SharedPreferences.getInstance();
-    final cachedEmail = prefs.getString('userEmail');
+    final cachedEmail = await secureStorage.read(key: 'userEmail');
     if (cachedEmail != null) {
-      _emailController.text = cachedEmail; // Establece el valor del email recuperado
+      _emailController.text = cachedEmail; // Set the retrieved email value
     }
   }
+```
 
-Biometric Check at Startup: The _checkForBiometrics method is called in the build method to check if the user has previously logged in using biometric authentication. If they have, it prompts for biometric authentication.
+3. Biometric Authentication and Caching
 
-First Login Requirement: The app will now require the user to log in with email and password the first time they use the app. This is managed through SharedPreferences, which stores whether the user has logged in before.
+If the user opts for biometric authentication, the application retrieves the cached email and password to log in automatically:
 
-Cache User Email: The user email is cached after a successful login with email and password, and the flag hasLoggedIn is set to true.
+```dart
+final cachedEmail = await secureStorage.read(key: 'userEmail');
+final cachedPassword = await secureStorage.read(key: 'userPassword'); // Retrieve the password
+  }
+```
 
-Después de un inicio de sesión exitoso, el método _loginWithEmailAndPassword guarda el email en SharedPreferences para su posterior uso.
-Verificación en el método de autenticación biométrica:
+4. Error Handling for Missing Cached Data
 
-Antes de permitir el acceso a la aplicación mediante FaceID, _authenticateWithBiometrics verifica si hay un email almacenado en el caché. Esto asegura que el usuario haya iniciado sesión al menos una vez con su correo y contraseña antes de poder utilizar la autenticación biométrica.
+In cases where the cached data is not available (e.g., if the user has never logged in before), the application handles this gracefully by showing an error message:
 
-Función _loadEmail: Se agregó una función que recupera el email almacenado en SharedPreferences.
-Controlador del TextField para Email: Se estableció un TextEditingController en el TextField del email para que muestre el valor recuperado.
+```dart
+if (cachedEmail != null && cachedPassword != null) {
+  // Proceed with login
+} else {
+  _showError(context, 'No cached data found. Please log in with email and password first.');
+}
+```
+
+The caching mechanism in the LoginView leverages Flutter Secure Storage to securely store and retrieve sensitive user credentials. This functionality enhances user convenience by allowing automatic filling of the email field and seamless biometric logins while ensuring that sensitive data is handled securely.
 
 
-Profile View
-Carga de datos locales: Al iniciar, los datos de usuario se cargan desde SharedPreferences. Si algún campo está vacío, se realiza una consulta en Firestore.
-Actualización de datos en caché: Después de obtener los datos de Firestore, se guardan en SharedPreferences para futuras consultas rápidas.
-Imagen de perfil: Al actualizar la imagen de perfil, también se almacena la URL en SharedPreferences.
+## Caching in Profile View
+
+In the ProfileView, caching is managed using the SharedPreferences library, which allows the app to store data persistently across app launches. Here's a breakdown of how caching is implemented in this class:
+
+1. Loading Cached User Data:
+
+In the initState method, _loadUserData is called to initialize the user profile data when the ProfileView is created.
+
+The method retrieves data from SharedPreferences, attempting to load the user's name, phone number, address, and profile image URL. This is done with the following lines:
+
+```dart
+final prefs = await SharedPreferences.getInstance();
+_name = prefs.getString('name') ?? '';
+_phone = prefs.getString('phone') ?? '';
+_address = prefs.getString('address') ?? '';
+_profileImageUrl = prefs.getString('imgUrl');
+```
+
+2. Fallback to Firestore:
+
+If any of the retrieved data (name, phone, address) is empty, the method _fetchUserData is called to fetch the user’s information from Firestore. This serves as a fallback mechanism in case the cached data is not available.
+
+3. Updating Cache:
+
+Once the user data is fetched from Firestore, it is also stored in SharedPreferences for future access. This is accomplished with:
+
+```dart
+await prefs.setString('name', _name);
+await prefs.setString('phone', _phone);
+await prefs.setString('address', _address);
+if (_profileImageUrl != null) {
+  await prefs.setString('imgUrl', _profileImageUrl!);
+}
+```
+
+4. Profile Image Update:
+
+When the user updates their profile image, the new URL is uploaded to Firebase Storage, and upon successful upload, the URL is also saved to SharedPreferences:
+
+```dart
+final prefs = await SharedPreferences.getInstance();
+await prefs.setString('imgUrl', downloadUrl);
+```
+
+5. Profile Updates:
+
+When the user updates their name, phone, or address, the updated values are stored in SharedPreferences immediately after updating Firestore:
+
+```dart
+await prefs.setString('name', _name);
+await prefs.setString('phone', _phone);
+await prefs.setString('address', _address);
+```
+
+By caching user data locally, the app can quickly retrieve user profile information without having to make network requests every time the profile view is loaded, improving the responsiveness of the app. Also, cached data allows users to access their profile information even if they have no internet connection, which is important for enhancing user experience. Finally, it minimizes the number of calls to Firestore, thereby reducing data usage and potentially lowering costs associated with database reads.
 
 
 # 8. How we shared our implementation
