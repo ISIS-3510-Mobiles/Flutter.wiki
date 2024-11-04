@@ -197,6 +197,7 @@ Note: the app only lets the user update the password after reconnecting if the o
 - Question: "How important is it for users to customize the profile?"
 
 Type: Type 2 (Direct User Experience Improvement):
+
 Context: Understanding the significance of profile customization—such as adding a profile photo—enables us to assess its impact on user engagement, satisfaction, and the perceived value of personalization within the app. Adding a profile photo allows users to express themselves and can lead to a more personalized user experience. Researching this feature helps prioritize elements that enhance user engagement and satisfaction, which are essential for fostering long-term retention and user loyalty.
 
 Implementation: Users can currently upload a profile photo using either their camera or gallery, giving them flexibility and control over their profile appearance. This functionality promotes a more interactive and personalized experience, aligning with the app’s goals of fostering connection and trust within the user community.
@@ -238,6 +239,37 @@ Context:
 # 6. Implemented EC
 
 # 7. Caching strategy
+
+Login view
+
+  Future<void> _loadEmail() async {
+    final prefs = await SharedPreferences.getInstance();
+    final cachedEmail = prefs.getString('userEmail');
+    if (cachedEmail != null) {
+      _emailController.text = cachedEmail; // Establece el valor del email recuperado
+    }
+  }
+
+Biometric Check at Startup: The _checkForBiometrics method is called in the build method to check if the user has previously logged in using biometric authentication. If they have, it prompts for biometric authentication.
+
+First Login Requirement: The app will now require the user to log in with email and password the first time they use the app. This is managed through SharedPreferences, which stores whether the user has logged in before.
+
+Cache User Email: The user email is cached after a successful login with email and password, and the flag hasLoggedIn is set to true.
+
+Después de un inicio de sesión exitoso, el método _loginWithEmailAndPassword guarda el email en SharedPreferences para su posterior uso.
+Verificación en el método de autenticación biométrica:
+
+Antes de permitir el acceso a la aplicación mediante FaceID, _authenticateWithBiometrics verifica si hay un email almacenado en el caché. Esto asegura que el usuario haya iniciado sesión al menos una vez con su correo y contraseña antes de poder utilizar la autenticación biométrica.
+
+Función _loadEmail: Se agregó una función que recupera el email almacenado en SharedPreferences.
+Controlador del TextField para Email: Se estableció un TextEditingController en el TextField del email para que muestre el valor recuperado.
+
+
+Profile View
+Carga de datos locales: Al iniciar, los datos de usuario se cargan desde SharedPreferences. Si algún campo está vacío, se realiza una consulta en Firestore.
+Actualización de datos en caché: Después de obtener los datos de Firestore, se guardan en SharedPreferences para futuras consultas rápidas.
+Imagen de perfil: Al actualizar la imagen de perfil, también se almacena la URL en SharedPreferences.
+
 
 # 8. How we shared our implementation
 
