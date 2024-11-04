@@ -194,26 +194,23 @@ Note: the app only lets the user update the password after reconnecting if the o
 
 # 3. 3 Business Questions
 
-- Question: "How important is it for users to customize the profile?"
+## Question: "How important is it for users to customize the profile?"
 
-Type: Type 2 (Direct User Experience Improvement):
+Type: Type 2 (Direct User Experience Improvement)
 
-Context: Understanding the significance of profile customization—such as adding a profile photo—enables us to assess its impact on user engagement, satisfaction, and the perceived value of personalization within the app. Adding a profile photo allows users to express themselves and can lead to a more personalized user experience. Researching this feature helps prioritize elements that enhance user engagement and satisfaction, which are essential for fostering long-term retention and user loyalty.
+Context: Customizing a profile with personal touches, such as a profile photo, is vital for fostering a more engaging, personalized experience. Profile customization can significantly impact how users perceive their own identity within the app and increase feelings of connection and trust among users, particularly in a community-based marketplace. This feature is especially relevant in EcoStyle, where fostering trust is important for transactions and user interactions.
 
-Implementation: Users can currently upload a profile photo using either their camera or gallery, giving them flexibility and control over their profile appearance. This functionality promotes a more interactive and personalized experience, aligning with the app’s goals of fostering connection and trust within the user community.
+Implementation: Currently, users can upload a profile photo by selecting an image from either their camera or gallery, providing flexibility in customization. This feature aligns with EcoStyle’s goal to create a connected, sustainable community where personalization promotes user satisfaction and retention.
 
-Answering the Question: The importance of this feature can be assessed by analyzing how many users add profile photos and whether users with profile photos show higher engagement metrics—such as more frequent app visits or interactions with others. This information would suggest that visual personalization features, like profile photos, have a positive influence on user satisfaction and retention. Additionally, by providing options to upload a photo from the camera or gallery, we meet users' preferences for customization, making it easier and more appealing for them to engage deeply with the app.
+The Analysis:
 
-This answers the question of how important it is for users to add a profile photo by making it possible to measure the engagement associated with users who upload a profile photo versus those who don’t. Here’s how:
+Image Upload Tracking: The _changeProfileImage method allows users to upload a profile image, updating the imgUrl in Firestore. This URL acts as a marker for which users have customized their profiles. By analyzing interaction metrics for users who upload images, it’s possible to determine if customization correlates with higher app engagement.
 
-Image Upload Tracking: The _changeProfileImage method allows users to upload a profile photo, and updates the image URL in Firestore. This addition helps track whether or not a user has added a photo, enabling comparison of engagement data.
+Interaction Monitoring: Firebase Firestore stores the imgUrl and other profile data, allowing for queries to examine engagement metrics (like app visit frequency) for users with and without profile photos. 
 
-Stateful Updates and Visual Feedback: The app provides immediate visual feedback when a photo is added or changed, making the experience smoother and encouraging more users to personalize their profile. Tracking _isUploading enables the UI to display the status of image uploads, which helps evaluate user interaction rates with the profile photo feature.
+UI Engagement Options: Offering both camera and gallery upload options caters to diverse user preferences and encourages higher adoption of profile customization. 
 
-Interaction Monitoring: Firebase Firestore stores the imgUrl and other profile data, so queries can be written later to analyze how many users have uploaded profile photos. By examining whether users with profile photos have higher interaction frequencies (e.g., app visits, updates to other profile details), the importance of the profile photo feature can be quantitatively assessed.
-
-UI Engagement: The code supports engagement by offering users options to upload images from the camera or gallery, providing flexibility that encourages users to complete this step. Observing how many users take advantage of this feature can reveal the feature's significance in user retention and satisfaction.
-
+By combining this data, the feature's importance in fostering user engagement and satisfaction can be assessed, providing valuable insights into how profile customization influences user retention and experience in the app.
 
 
 https://github.com/user-attachments/assets/1c8f87e0-67a8-4622-b56f-e21812945c5a
@@ -359,22 +356,63 @@ By caching user data locally, the app can quickly retrieve user profile informat
 
 ## a. List of features (including sprint 2 features)
 
+### Sprint 2 Features:
+
+* Use of at least one sensor in the phone: The app utilizes biometric sensors for secure password changes and login processes, allowing users to authenticate their identity seamlessly through fingerprint or face recognition.
+
+* Functionality that answers Type 2 questions: The Cart-Checkout functionality analyzes user interaction data to streamline the purchasing process, reducing abandonment rates by optimizing checkout times based on telemetry data.
+
+* Context-aware functionality: The app enhances the shopping experience by utilizing the user's location to display nearby products, sorting them by proximity and relevance based on the user's recent browsing history.
+
+* Smart feature: The app recommends similar products based on the currently viewed item in the detail view, focusing on cost-effective options by scanning available products for related keywords.
+
+* User authentication: Firebase Authentication is implemented for secure user management, facilitating sign-up, login, and session handling while protecting sensitive data.
+
+* Functionality that uses external services: The Sustainability view connects users to external resources that provide educational content on environmental impacts, accessed via links to Firebase Cloud Storage or external APIs.
+
+### Sprint 3 Features:
+
+* Implementation of Feedback and Feature Enhancements, such as user input validation enhancements.
+
+* Eventual Connectivity Solutions such as, handle scenarios for no internet connection, network timeout, interrupted connections, and unreachable hosts with appropriate error messages. Added connectivity check before updating user information to prevent errors during network disruptions. Connectivity checks implemented to ensure password changes only occur with a stable internet connection, with appropriate user feedback.
+
+* Investigating the significance of profile customization, such as the ability to add a profile photo, and its impact on user engagement and satisfaction.
+
+* Users can upload profile photos via camera or gallery, with metrics being tracked to assess the effectiveness of this feature. Also, this is another use of a sensor on the phone. 
+
+* Multi-threading ...
+
+* Caching Strategy such as, specific caching mechanisms that are utilized in the Login and the Profile views for managing user sessions and data securely and defectively.
+
+
 ## b. BQS for this sprint with pipeline
 
 - Question: "How important is it for users to customize the profile?"
 
 Type: Type 2 (Direct User Experience Improvement):
 
-<img width="573" alt="image" src="https://github.com/user-attachments/assets/4484e7bb-de18-477d-bb26-00154bda1fd4">
+<img width="608" alt="image" src="https://github.com/user-attachments/assets/7a2bdb59-2e2a-4386-af3f-0b2e311cbba4">
 
-The pipeline begins with User Interaction, where users are prompted to upload a profile photo, either from their camera or their device's gallery. This feature empowers users to personalize their profiles, enhancing their connection and engagement with the app. Once a photo is uploaded, the Image Upload Tracking component records this event through the _changeProfileImage method, which updates the photo's URL in Firestore. This mechanism not only tracks the upload but also establishes a foundation for measuring user engagement and satisfaction.
+Users can update their profile images by invoking the _changeProfileImage method, which allows users to select an image from either the camera or gallery and subsequently uploads it to Firebase Storage. The profile image's URL is then updated in Firestore, and the user is notified of the successful upload through a Snackbar message. Additionally, the app tracks the number of times a user updates their profile picture to enhance engagement analytics. 
 
-Following the upload, Stateful Updates and Visual Feedback ensure that users receive immediate confirmation of their action. This feedback is crucial for creating a seamless user experience, encouraging users to continue personalizing their profiles. Subsequently, Interaction Monitoring takes place, in the Firebase Firestore where the uploaded profile photo's URL and other relevant profile data is stored. This allows the application to perform queries that analyze user interactions. The UI Engagement stage evaluates how many users engage with the photo upload feature, offering options to upload images easily. Finally, the Engagement Analysis phase compares engagement metrics between users who have uploaded a profile photo and those who haven't, leading to a detailed evaluation of the Importance of Customization. This analysis helps to understand the correlation between profile personalization and user satisfaction, engagement, and retention in the app.
 
 ## c. Eventual Connectivity
+
+* Login and Register View
+The Login and Register views of the app are designed to handle various scenarios of intermittent network connectivity. When the app detects no internet connection, it promptly displays a message indicating the network is unreachable, thereby preventing unnecessary server requests. In the event of a network timeout, users receive a clear error message regarding the failure, which minimizes frustration associated with waiting. If the connection is interrupted during a session—such as when switching from Wi-Fi to mobile data—the app informs users of the disconnection and prompts them to retry their action. Additionally, should the app fail to reach the authentication server due to downtime or misconfiguration, users are again notified with an error message.
+
+* Update Info View
+The Update Info view incorporates a connectivity check to enhance error management during network disruptions. Before attempting to update user information, the app verifies the internet connection using the connectivity_plus package. If the connectivity check reveals no internet access, an error message is displayed, and the update process is halted, preventing potential data loss. Should connectivity be lost during an update, users receive feedback to inform them of the issue and guidance to check their connection or retry. 
+
+* Change Password View
+The Change Password view also emphasizes user experience by integrating connectivity checks to prevent issues during password changes. Similar to the Update Info view, it utilizes the connectivity_plus package to ensure the user is connected to the internet before proceeding. If no connection is detected, an informative error message halts the password change attempt. Furthermore, if the connection drops during the process, the app provides feedback, clarifying the nature of the failure. Additional safeguards are in place to ensure the user's new password meets security requirements and matches confirmation inputs. Importantly, if the original login was recent, the app allows users to retry the password change upon reconnection; otherwise, it prompts a re-login for added security, balancing usability with safety.
 
 ## d. Local storage
 
 ## e. Multi-threading
 
 ## f. Caching
+
+In the LoginView, caching is implemented using the Flutter Secure Storage package, ensuring that sensitive user data such as email addresses and passwords are stored securely. Upon a successful login, the app saves the user's email and password, allowing for quick retrieval when the LoginView is initialized. The _loadEmail function checks for any previously cached email and pre-fills the email field, enhancing user convenience. Furthermore, if the user opts for biometric authentication, the app uses the cached credentials for automatic login. The caching mechanism also includes error handling for cases where cached data is unavailable, providing a user-friendly message if they need to log in manually. 
+
+In the ProfileView, caching is managed through the SharedPreferences library, which enables persistent storage of user data across app sessions. During the initialization of the ProfileView, user data such as name, phone number, address, and profile image URL are retrieved from SharedPreferences. If any data is missing, the app falls back on fetching user information from Firestore. Once data is retrieved, it is stored in SharedPreferences for future access, ensuring quick retrieval without requiring additional network requests. When users update their profile information, the new data is immediately saved to SharedPreferences, allowing offline access and improving app responsiveness. This caching strategy minimizes database reads, reduces data usage, and enhances the overall user experience by providing immediate access to profile information, even without an internet connection.
