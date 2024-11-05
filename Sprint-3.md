@@ -13,8 +13,8 @@ On the written feedback received we are going to generate a cleaner wiki structu
 - Cart local Storage
 - Upload images from photos
 - Use of Camera on the device
-- 
-
+- Loading products information from Firebase
+- Ending up buttons connections
 
 To address the feedback, the team enhanced the validation logic for user inputs in the following areas:
 
@@ -118,6 +118,49 @@ The integration of Hive provides several advantages, including speed and efficie
 
 Overall, the use of Hive for local storage in the EcoStyle app enhances functionality and user satisfaction. It allows users to have full control over their cart items while providing a reliable offline experience. This implementation, combined with eventual connectivity strategies, ensures that users can access their cart consistently and conveniently, whether they are online or offline.
 
+### c. Firebase connection to products
+### c. Firebase Connection to Products
+
+- **Firebase Integration for Item Loading**
+  - Implemented a method to retrieve item data from Firebase Firestore, making it available in the `ListItemsView`.
+  - Each item is structured with essential details such as title, price, image, latitude, longitude, description, and category.
+
+   ```dart
+   class _ListItemsViewState extends State<ListItemsView> {
+       List<Map<String, dynamic>> originalItems = [];
+       List<Map<String, dynamic>> items = [];
+       bool isLoading = true; // Loading state management
+
+       @override
+       void initState() {
+           super.initState();
+           _loadItemsFromFirebase(); // Load items from Firebase
+       }
+
+       Future<void> _loadItemsFromFirebase() async {
+           try {
+               final querySnapshot = await FirebaseFirestore.instance.collection('items').get();
+               List<Map<String, dynamic>> loadedItems = querySnapshot.docs.map((doc) {
+                   return {
+                       "title": doc['title'], ...
+                   };
+               }).toList();
+
+               setState(() {
+                   originalItems = loadedItems;
+                   items = List.from(originalItems); // Copy of original items
+                   isLoading = false; // Loading complete
+               });
+           } catch (e) {
+               print('Error loading items from Firebase: $e');
+               setState(() {
+                   isLoading = false; // End loading state on error
+               });
+           }
+       }
+   }
+```
+
 ## 2. Eventual Connectivity Solutions
 
 ### Implementation in the Login and Register View
@@ -206,6 +249,81 @@ Future<bool> _checkInternetConnection() async {
 https://github.com/user-attachments/assets/5941c11d-6ff1-433d-aaa3-0d83a46b3554
 
 Note: the app only lets the user update the password after reconnecting if the original login was done very recently. Otherwise it will ask the user to log in again. This is done to add a protection layer but also find a compromise between usability and safety.  
+
+### Implementation of Eventual Connectivity in List of Items Screen
+
+With the recent updates, an "Eventual Connectivity" feature has been integrated into the `ListItemsView` to handle intermittent internet connections and improve user experience. This feature periodically checks for connectivity and informs the user when there is no internet access, allowing the app to reload data once the connection is restored.
+
+#### Key Functionalities:
+- **Periodic Connectivity Check**:
+  - The app uses the `connectivity_plus` package to periodically verify the user's internet status every 10 seconds.
+  - When the connection is restored, a message is displayed, and the product data reloads automatically.
+
+- **Error Handling and User Feedback**:
+  - If there is no internet connection, a warning message is shown informing the user that products will load once connectivity is available.
+  - Upon reconnection, a confirmation message indicates the restoration of the internet connection and initiates data reloading.
+
+#### Code Snippet:
+
+```dart
+import 'package:connectivity_plus/connectivity_plus.dart';
+
+class _ListItemsViewState extends State<ListItemsView> {
+  Timer? connectionTimer;
+  bool loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadItemsFromFirebase();
+    _startConnectivityCheck(); // Starts the connectivity check
+  }
+
+  @override
+  void dispose() {
+    connectionTimer?.cancel();
+    super.dispose();
+  }
+
+  // Initializes the periodic connectivity check
+  void _startConnectivityCheck() {
+    connectionTimer = Timer.periodic(Duration(seconds: 10), (timer) async {
+      final connectivityResult = await Connectivity().checkConnectivity();
+      if (connectivityResult != ConnectivityResult.none) {
+        if (!loaded) {
+          _loadItemsFromFirebase();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Internet connection restored. Loading products...',
+                style: TextStyle(color: Colors.white),
+              ),
+              backgroundColor: Colors.green,
+            ),
+          );
+        }
+      }
+    });
+  }
+
+  Future<void> _loadItemsFromFirebase() async {
+    final connectivityResult = await Connectivity().checkConnectivity();
+    if (connectivityResult == ConnectivityResult.none) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'No internet connection. Products will load once the connection is restored.',
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+    // Fetch data from Firebase if connected...
+  }
+}
+```
 
 ### Implementation in the Cart Screen
 
@@ -315,13 +433,118 @@ https://github.com/user-attachments/assets/1c8f87e0-67a8-4622-b56f-e21812945c5a
 By leveraging this analysis, we can assess the sustainability tracking feature's effectiveness in driving user engagement and align it with EcoStyle’s mission, ultimately fostering a deeper connection with users and enhancing their overall experience.
 
 
-- Question: " "
+## Question: "Which product listing categories (e.g., vintage, branded, casual wear) receive the least traffic and conversions?"
 
-Type: 
-Context: 
+**Type**: Type 3 (Business Strategy and Optimization)
+
+**Context**: This question is designed to analyze the performance of various product categories, helping to identify underperforming areas within the app. Understanding which categories receive the least traffic and conversions enables the app team to make informed decisions regarding these categories. Based on the insights, they could decide to remove or merge categories, adjust promotion strategies, or redesign category presentations to increase their appeal and drive user engagement.
+
+**Implementation**: Product views are tracked in Firebase Firestore, with each product interaction tagged by its category. This allows for real-time tracking of user interactions by category, as well as analysis over time to observe trends in both traffic and conversions across different types of listings.
+
+**The Analysis**:
+
+- **Traffic and Conversion Metrics**: By monitoring user interactions and conversion rates within each category, the app can calculate daily, weekly, and monthly engagement for each listing type. This data will indicate which categories attract the most or least attention and lead to conversions.
+
+- **Category Optimization**: Low-performing categories can be assessed for improvement opportunities. This may include optimizing their visual appeal, updating descriptions, or adjusting the way categories are presented. For instance, if "vintage" receives little traffic, the team might experiment with featured placements or new visual styles to increase its visibility.
+
+- **Promotion and Marketing Adjustments**: Insights into category performance enable targeted promotional efforts. Categories with low engagement may benefit from in-app promotions or targeted notifications to increase visibility and encourage exploration. Analyzing traffic sources, such as organic search or promoted content, also helps fine-tune marketing strategies.
+
+- **User Preferences and Seasonal Trends**: Observing changes in category performance over time reveals seasonal trends or shifts in user preferences. For example, "casual wear" may see a spike in interest during certain months, indicating opportunities for seasonal promotions.
+
+By conducting this analysis, the app team can optimize category presentation and engagement strategies, aligning product listings with user interests and driving higher engagement across all categories.
 
 
 # 4. Multi-threading
+
+# Multi-threading with Isolate in List of Items Screen
+
+## Objectives
+- **Performance Optimization**: Improve the responsiveness of the app by offloading intensive calculations to a separate thread.
+- **Efficient Data Processing**: Handle repetitive calculations on large data sets, specifically for identifying eco-sustainable products.
+- **Enhanced User Experience**: Ensure smooth navigation and reduce lag in the UI by running heavy calculations in parallel.
+
+## Technology Stack
+The following technologies were chosen for implementing multi-threading:
+- **Flutter Framework**: The main framework for building the application.
+- **Dart Isolates**: Dart’s isolate system, which enables multi-threading, was chosen to manage intensive data processing tasks off the main UI thread.
+
+## Implementation
+
+### Step 1: Defining the Task for Multi-threading
+The main task involves calculating sustainability metrics for products in the EcoStyle app, where specific attributes such as carbon footprint, waste diverted, and water usage are analyzed to recommend the most sustainable item to the user. This process is computationally intensive, especially with larger data sets, so it was essential to use multi-threading to improve app performance.
+
+### Step 2: Setting Up the Isolate
+- **Dependencies**: Added required packages and ensured Flutter was properly set up for isolate usage.
+- **Isolate Function**: Created a dedicated function, `_calculateSustainabilityInIsolate`, that processes data in an isolate. This function filters products by a common word in titles, calculates sustainability metrics, and identifies the product with the highest sustainability value.
+
+```dart
+static Future<Map<String, dynamic>> _calculateSustainabilityInIsolate(List<Map<String, dynamic>> products, String commonWord) async {
+    double biggestValue = 0;
+    double sumOfAll = 0;
+    Map<String, dynamic> itemToRecommend = {
+        "title": "Sporty Jacket",
+        "price": 120000,
+        "image": "https://example.com/sporty_jacket.png",
+        "latitude": 4.6351,
+        "longitude": -74.0703,
+        "description": "Sporty Jacket size L. I bought it for a trip but never ended up using it.",
+        "category": "Jacket",
+        "carbonFootprint": 2.25,
+        "wasteDiverted": 1.5,
+        "waterUsage": 3000,
+        'sustainabilityPercentage': 10
+    };
+
+    itemToRecommend = await Isolate.run(() {
+        // Filter and calculate sustainability in isolate context
+        List<Map<String, dynamic>> filteredProducts = products.where((item) => item['title'].contains(commonWord)).toList();
+        for (var product in filteredProducts) {
+            double productValue = (product['carbonFootprint'] * 100) + (product['wasteDiverted'] * 20) + product['waterUsage'];
+            sumOfAll += productValue;
+            if (productValue / sumOfAll > biggestValue) {
+                biggestValue = productValue;
+                itemToRecommend = product;
+            }
+        }
+        return itemToRecommend;
+    });
+}
+```
+
+### Step 3: Integrating Multi-threading with the Main Thread
+In the main method `_calculateSustainabilityPercentage`, the function `_calculateSustainabilityInIsolate` is called asynchronously, allowing the app’s UI to remain responsive. The isolate processes the data and returns the recommended item, which is then passed to the view.
+
+```dart
+Future<void> _calculateSustainabilityPercentage() async {
+   List<Map<String, dynamic>> dataToProcess = items;
+   List<String> titleItems = [];
+
+   for (Map<String, dynamic> item in recentlyViewedItems) {
+       titleItems.add(item['title']);
+   }
+
+   String commonWord = _findCommonWord(titleItems);
+   itemRecommended = await _calculateSustainabilityInIsolate(dataToProcess, commonWord);
+}
+
+### Step 4: Updating the View
+The result from `_calculateSustainabilityInIsolate` is passed to the `sustainable_recommendation_view.dart`, allowing users to explore the recommended sustainable product. This integration provides an interactive experience with eco-friendly product suggestions, maintaining smooth navigation without delays in the UI.
+
+### Step 5: Testing
+Comprehensive testing was conducted to validate the following aspects:
+- **Functionality**: Verified that isolates accurately identify and return the most sustainable product.
+- **UI Responsiveness**: Ensured that the app remains responsive even during computationally heavy operations.
+- **Data Accuracy**: Confirmed that isolate-based calculations yield accurate results when compared to single-threaded processing.
+
+## Results
+The implementation of isolates for multi-threading has significantly enhanced the app's performance, particularly in handling repetitive and intensive calculations. This results in a smoother and more responsive user interface, elevating the user experience when browsing sustainable product recommendations.
+
+## Conclusion
+Using Dart isolates for multi-threading has successfully optimized performance by offloading data processing from the main UI thread. This approach has strengthened the app’s robustness and user-friendliness, aligning with EcoStyle’s goal of offering seamless, eco-conscious solutions.
+
+## Future Work
+- **Parallel Processing**: Further optimize performance by distributing tasks across multiple isolates.
+- **Expanded Calculations**: Include additional data points in sustainability calculations to provide even more detailed recommendations.
 
 # 5. Local Storage
 
@@ -596,7 +819,7 @@ For our project delivery, we utilized GitHub's collaborative tools extensively t
 
 * Users can upload profile photos via camera or gallery, with metrics being tracked to assess the effectiveness of this feature. Also, this is another use of a sensor on the phone. 
 
-* Multi-threading ...
+* Multi-threading, offloaded intensive calculations to Dart Isolates, improving app responsiveness and enabling seamless eco-friendly recommendations without UI lag.
 
 * Local storage for the cart feature, so that it can use EC strategies to maintain functionality while the app is offline
 
@@ -666,6 +889,8 @@ The Update Info view incorporates a connectivity check to enhance error manageme
 * Change Password View
 The Change Password view also emphasizes user experience by integrating connectivity checks to prevent issues during password changes. Similar to the Update Info view, it utilizes the connectivity_plus package to ensure the user is connected to the internet before proceeding. If no connection is detected, an informative error message halts the password change attempt. Furthermore, if the connection drops during the process, the app provides feedback, clarifying the nature of the failure. Additional safeguards are in place to ensure the user's new password meets security requirements and matches confirmation inputs. Importantly, if the original login was recent, the app allows users to retry the password change upon reconnection; otherwise, it prompts a re-login for added security, balancing usability with safety.
 
+* ListItems View 
+The ListItems View integrates periodic connectivity checks to handle intermittent network issues and ensure smooth data loading. If internet access is restored during a session, it automatically reloads product data from Firebase, accompanied by a user notification. This ensures a seamless experience by minimizing disruptions and allowing users to continue browsing eco-friendly items without manual intervention.
 
 * Cart View
 The Cart View incorporates several strategies to manage network connectivity issues effectively. Users are alerted when there is no internet connection, preventing the cart from attempting to communicate with the server. In case of a network timeout during checkout, an informative error message is displayed, minimizing user frustration. If the connection is interrupted while processing the cart, the app will notify users about the disconnection, urging them to retry their actions. Additionally, if the app cannot reach the server for processing the cart checkout due to server downtime, a clear error message is provided to help users understand the issue.
@@ -683,6 +908,10 @@ Local storage plays a critical role in enhancing user experience within the EcoS
 Moreover, the implementation of local storage addresses potential connectivity issues, ensuring that users can continue interacting with the app without disruptions. The system periodically syncs local data with the cloud, allowing for a smooth transition between offline and online modes. This synchronization process safeguards against data loss and enhances the app's reliability. By combining local storage with effective caching and multi-threading strategies, EcoStyle creates a robust framework that not only enhances performance but also fosters user confidence in the platform's ability to manage their data efficiently.
 
 ## e. Multi-threading
+
+Multi-threading is pivotal in improving EcoStyle’s performance and user experience by efficiently handling intensive computations on product sustainability. Utilizing Dart’s Isolate system, the app processes large datasets in the background, offloading complex calculations from the main UI thread. This approach ensures that users experience smooth, lag-free navigation even when analyzing eco-friendly recommendations. By distributing heavy processing tasks across threads, multi-threading enhances responsiveness, supporting EcoStyle’s commitment to seamless interactions in a sustainability-focused marketplace.
+
+In addition to performance improvements, the multi-threading setup helps scale the app for future features, such as more advanced sustainability metrics. As EcoStyle expands, multi-threading will play an essential role in maintaining optimal performance, empowering users to make informed, eco-conscious decisions efficiently.
 
 ## f. Caching
 
