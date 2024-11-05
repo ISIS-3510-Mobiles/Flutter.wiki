@@ -595,7 +595,7 @@ This part was relatively simple, we reviewed each others pull requests and saw w
 
 * Local storage for the cart feature, so that it can use EC strategies to maintain functionality while the app is offline
 
-* Caching Strategy such as, specific caching mechanisms that are utilized in the Login and the Profile views for managing user sessions and data securely and defectively.
+* Caching Strategy such as, specific caching mechanisms that are utilized in the Login and the Profile views for managing user sessions and data securely and effectively.
 
 
 ## b. BQS for this sprint with pipeline
