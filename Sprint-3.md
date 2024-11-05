@@ -13,6 +13,7 @@ On the written feedback received we are going to generate a cleaner wiki structu
 - Cart local Storage
 - Upload images from photos
 - Use of Camera on the device
+- 
 
 
 To address the feedback, the team enhanced the validation logic for user inputs in the following areas:
