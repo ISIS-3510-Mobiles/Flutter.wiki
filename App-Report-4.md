@@ -2,7 +2,6 @@
 
 [Link](https://github.com/ReVanced)
 
-Here’s a report tailored for performance analysis of the ReVanced Manager application across 10 different scenarios. Each scenario will cover GPU rendering analysis, overdrawing, memory management, and threading.
 
 ---
 
