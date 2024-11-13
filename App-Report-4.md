@@ -1,6 +1,6 @@
-# 1. Repo link 
 
-[Link](https://github.com/ReVanced)
+
+# [Repo Link](https://github.com/ReVanced)
 
 
 ---
