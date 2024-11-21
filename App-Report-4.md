@@ -215,6 +215,24 @@ Optimize memory usage: If memory usage is high, consider optimizing the way memo
 
 <img width="1581" alt="image" src="https://github.com/user-attachments/assets/1c7bafb4-731f-48f7-9023-4559a8d5a747">
 
+Based on the threading data from the Browse Patch Library scenario, the app utilizes multiple threads, with several of them dedicated to specific tasks like rendering, IO operations, and Dart work. It appears that the app is utilizing multithreading and asynchronous features to handle different operations. This approach can contribute to improved app performance by offloading heavy tasks from the main UI thread, but it’s important to carefully manage thread synchronization to avoid potential bottlenecks or crashes.
+
+From the profiler output, we can identify several key threads:
+
+RenderThread: This thread is responsible for rendering UI components, which is crucial for smooth animations and transitions within the app.
+UI thread: Manages the main user interface and interacts with the rest of the app.
+Raster thread: Handles drawing pixel data for the UI.
+IO thread: Likely handles network requests or data storage operations.
+DartWorker threads: These are used to run Dart asynchronous tasks. Dart workers are commonly used for managing background operations in Flutter applications, such as loading data, performing computations, or interacting with the database.
+
+If there were any potential issues, such as locking on the main thread, they would most likely arise from:
+
+Heavy computations in synchronous Dart code or Java/Kotlin threads that aren’t offloaded to workers.
+UI updates that might happen on the main thread after heavy data processing, causing UI freezes or delays.
+
+Multithreading and asynchronous programming significantly improve the performance of the application by ensuring that intensive tasks, like the use of DartWorker threads for asynchronous tasks allows background operations to run without interfering with the UI, improving the responsiveness of the app or RenderThread and RasterThread help offload rendering operations to dedicated threads, ensuring smoother animations and transitions.
+
+To further optimize, it’s essential to continue monitoring thread usage and ensure that long-running tasks are appropriately offloaded to background threads.
 
 
 #### Scenario 5: Apply Patch and View Logs
