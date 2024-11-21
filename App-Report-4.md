@@ -62,6 +62,9 @@ For each scenario, profiling tools were used to evaluate the following performan
 ### Scenario Analysis
 
 #### Scenario 1: App Launch and Home Screen Navigation
+
+In this scenario, the user opens the ReVanced Manager app and navigates to the home screen to view available options. The analysis will focus on how GPU rendering impacts the initial loading of the app and its smoothness as the home screen is displayed. Overdrawing will be examined to identify areas where the app might be unnecessarily rendering elements multiple times. Memory management will be assessed to determine if there are any leaks or inefficiencies during the app's startup, and threading will be analyzed to observe how the app handles multiple tasks during the launch process.
+
 - **GPU Rendering Analysis:** 
 - **Overdrawing:**
 - **Memory Management:** 
@@ -80,6 +83,9 @@ For each scenario, profiling tools were used to evaluate the following performan
 - **Threading:**
 
 #### Scenario 4: Browse Patch Library
+
+When the user browses the patch library, they explore various available patches and read their descriptions. The analysis will examine GPU rendering to assess how quickly the app renders the patch library’s UI and images. Overdrawing will be scrutinized to check if redundant renderings are causing unnecessary load on the GPU. Memory management will be reviewed to ensure that resources are properly handled while navigating through the library, without excessive memory consumption. Threading will also be analyzed to understand how the app manages multiple processes during this interaction, ensuring there are no performance bottlenecks or main thread blockages.
+
 - **GPU Rendering Analysis:** 
 - **Overdrawing:**
 - **Memory Management:**
@@ -98,6 +104,9 @@ For each scenario, profiling tools were used to evaluate the following performan
 - **Threading:** 
 
 #### Scenario 7: Settings Customization
+
+In this scenario, the user customizes settings by enabling or disabling specific features within the app. GPU rendering analysis will focus on how quickly the app responds to user interactions in the settings menu and whether any UI elements are delayed in rendering. Overdrawing will be examined to see if the settings menu is causing unnecessary redraws, which could lead to performance issues. Memory management will be evaluated to determine if the settings customization causes excessive memory use or leaks. Threading will be analyzed to observe how the app manages asynchronous tasks when updating settings and whether there are any noticeable delays or freezes due to thread management.
+
 - **GPU Rendering Analysis:** 
 - **Overdrawing:** 
 - **Memory Management:**
