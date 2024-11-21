@@ -149,7 +149,8 @@ During the patching workflow, the GPU workload increases as animations and progr
 
 - **Optimization Recommendations:**
   - Optimize animations for the progress bar by reducing frame redraws and using lightweight rendering techniques.
-  - Use GPU profiling tools to identify specific rendering bottlenecks during the patching process and minimize waiting states.
+
+![Screenshot 2024-11-21 at 15-53-42 ](https://github.com/user-attachments/assets/bf914e5f-fbcf-4069-885c-7e92bc4a19f1)
 
 ---
 
@@ -164,6 +165,7 @@ The patching workflow involves UI elements like progress bars, status messages, 
 - **Optimization Recommendations:**
   - Reduce overdraw in progress bar regions by avoiding unnecessary layering of background and foreground elements.
   - Use flat designs or merge overlapping UI layers to minimize overdraw.
+
 
 ---
 
@@ -180,6 +182,7 @@ Memory usage increases during the patching workflow as the app loads APK files, 
   - Profile and optimize native memory usage to reduce the "Others" category, which likely includes temporary buffers and file handling objects.
   - Implement efficient resource cleanup to prevent memory retention after patching tasks.
   - Optimize garbage collection to run more efficiently, especially after large file operations.
+![Memory patching](https://github.com/user-attachments/assets/a18eedb5-e72a-4e42-9ca5-8558e7cb81cd)
 
 ---
 
@@ -196,6 +199,8 @@ The patching workflow utilizes multiple threads to handle file operations, patch
   - Offload heavy computations and file I/O tasks from the UI thread to dedicated background threads to improve responsiveness.
   - Streamline thread management by reducing the number of active threads and ensuring efficient task distribution.
   - Use thread pooling for reusable tasks like file operations to minimize overhead from creating and destroying threads.
+
+![image](https://github.com/user-attachments/assets/6aecb488-45b1-40c8-b3a8-75f7514e5b4f)
 
 ---
 
