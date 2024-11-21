@@ -70,11 +70,20 @@ In this scenario, the user opens the ReVanced Manager app and navigates to the h
 
 Overall GPU Activity: The analysis shows a total duration of 1 minute and 33 seconds (1.55 minutes), with significant GPU involvement, although the app’s GPU workload appears to be intermittent rather than continuous. This suggests that while the app is active, the GPU is not constantly engaged, which could imply optimization opportunities for smoother transitions or background tasks.
 
+Strengths:
+
+The app doesn't show excessive GPU workload, and the time spent on rendering is relatively low compared to other resource-intensive tasks.
+The Sleeping state for the majority of time indicates that the GPU isn't being constantly taxed, which could be a sign of efficient use of resources.
+
+Potential Problems:
+
+Frequent waiting for GPU events, while not excessive, could signal that GPU tasks are being delayed, possibly due to inefficiencies in how GPU resources are allocated or managed.
+The app may benefit from improved GPU resource management to minimize idle times and reduce the frequency of waiting events.
 
 Optimization Recommendations:
 
 Rendering Pipeline: Given that most of the GPU’s activity is spent in "waiting" states, it’s essential to examine how GPU tasks are being triggered and whether the rendering pipeline is efficient. Minimizing delays between tasks and optimizing asynchronous GPU calls could smooth out the app’s launch experience.
-Micro-Optimizations: Consider optimizing the long-running events associated with waiting for more time-sensitive tasks to process. While these delays are quite small in microseconds, they can accumulate over time, contributing to a perceived delay in responsiveness during app navigation.
+Micro-Optimizations: optimizing the long-running events associated with waiting for more time-sensitive tasks to process. While these delays are quite small in microseconds, they can accumulate over time, contributing to a perceived delay in responsiveness during app navigation.
 
 
 - **Overdrawing:**
@@ -102,7 +111,7 @@ Native: 33.9 MB
 Code: 38.4 MB
 Others: 263.1 MB The total memory consumption appears to be significant, especially the "Others" category, which likely includes resources and temporary data being loaded during startup. To optimize, it's essential to analyze what falls under the "Others" category and determine if there are unnecessary objects being held in memory during app launch. Additionally, memory usage from the Flutter MainActivity (38.1 MB of Native memory) and Java (10.9 MB) could also be reviewed for potential optimizations.
 
-Memory Allocation: The absence of allocated memory tracking could point to areas where memory management practices need to be reviewed. For instance, garbage collection (GC) might not be happening frequently enough or the app might be holding onto resources longer than necessary, contributing to higher memory usage during the initial launch.
+Memory Allocation: The absence of allocated memory tracking could point to areas where memory management practices need to be reviewed. For instance, garbage collection (GC) might not be happening frequently enough or the app might be holding onto resources longer than necessary, contributing to higher memory usage during the initial launch. The GC seems to have been called twice in the time we inspected the app. 
 
 Optimization Recommendations:
 Memory Optimization: Look into the high "Others" category and the memory retention patterns. Optimizing the loading and disposal of objects, especially during startup, will help reduce the app's memory footprint. Consider using memory management libraries for potential leak detection.
@@ -137,6 +146,36 @@ Thread Management: Review the threads to ensure that no thread is being blocked 
 When the user browses the patch library, they explore various available patches and read their descriptions. The analysis will examine GPU rendering to assess how quickly the app renders the patch library’s UI and images. Overdrawing will be scrutinized to check if redundant renderings are causing unnecessary load on the GPU. Memory management will be reviewed to ensure that resources are properly handled while navigating through the library, without excessive memory consumption. Threading will also be analyzed to understand how the app manages multiple processes during this interaction, ensuring there are no performance bottlenecks or main thread blockages.
 
 - **GPU Rendering Analysis:** 
+<img width="1638" alt="image" src="https://github.com/user-attachments/assets/7838458a-f021-4f13-a279-e23bcede03d9">
+
+The GPU completion data indicates that the application is performing GPU tasks related to rendering, and it is important to evaluate both the rendering time and any potential problems during this process.
+
+Duration: The analysis shows that the total time taken for GPU tasks in this scenario is 27.08 seconds, which indicates the overall time spent on GPU operations for rendering during the Browse Patch Library interaction.
+
+Waiting for GPU: Several events, such as "waiting for GPU", indicate that the application is waiting for the GPU to complete tasks. For example, the top event "waiting for GPU" occurred multiple times, and the longest waiting times were recorded at around 1 ms to 1.96 ms. These relatively short delays suggest that while the app may not be highly GPU-bound, there are brief periods where rendering tasks are queued for processing.
+
+Rendering Efficiency: The fact that there are several waiting for GPU events with low CPU self-time and high wall time (e.g., waiting for GPU... Wall Duration 1.96 ms and waiting for GPU... Wall Duration 1 ms) suggests that while GPU utilization is generally low, there are moments where the rendering pipeline could benefit from optimization. If these waits are repeated often in high-demand scenarios, it could indicate that the GPU is not being efficiently utilized, possibly due to delays in resource loading or synchronization issues.
+
+
+Strengths:
+
+The app doesn't show excessive GPU workload, and the time spent on rendering is relatively low compared to other resource-intensive tasks.
+The Sleeping state for the majority of time indicates that the GPU isn't being constantly taxed, which could be a sign of efficient use of resources.
+
+Potential Problems:
+
+Frequent waiting for GPU events, while not excessive, could signal that GPU tasks are being delayed, possibly due to inefficiencies in how GPU resources are allocated or managed.
+The app may benefit from improved GPU resource management to minimize idle times and reduce the frequency of waiting events.
+
+Optimizations:
+
+Optimize GPU Rendering Path: Investigate how the app manages its GPU operations. Consider techniques like batching rendering tasks or reducing unnecessary frame redraws to improve the overall GPU usage.
+
+Reduce Wait Times: Look for potential inefficiencies in the app's rendering code that could be causing GPU waits. For example, look for areas where resources like textures or assets are loaded asynchronously, which could be optimized.
+
+Enhance Thread Management: While the thread state is mostly "Sleeping," it may be beneficial to review thread synchronization and ensure that tasks are completed in parallel, reducing unnecessary delays caused by waiting for GPU processing.
+
+
 - **Overdrawing:**
 <img width="1264" alt="Captura de pantalla 2024-11-21 a la(s) 1 22 17 a  m" src="https://github.com/user-attachments/assets/f576e966-ee21-45a9-863d-d325b662158d">
 
@@ -151,7 +190,32 @@ Red: Two overdraws.
 Pink: More than two overdraws (this indicates severe overdraw and should be avoided).
 
 - **Memory Management:**
+
+<img width="1595" alt="image" src="https://github.com/user-attachments/assets/41f68e68-acd9-41be-a811-1e16c5c034a7">
+
+the current data suggests that the application’s memory management for this scenario is relatively well-handled, but further investigation is required to detect potential memory leaks and to optimize memory usage for browsing patches. Reviewing memory usage patterns regularly will help prevent issues in production.
+
+A key indicator of memory leaks is when memory consumption keeps increasing without being released, even after performing certain actions or navigating between screens. This doesn't seem to happen
+
+The allocated memory of 340,774 bytes is relatively high, but there is no specific reference to increasing memory consumption over time.
+The total memory usage reported here is 395.8 MB, with 13.1 MB allocated to Java memory, 90.4 MB to native memory, and 253.1 MB to "Other" memory, which suggests that a significant portion of memory usage is coming from native or system resources.
+
+In the context of Browse Patch Library, this is an important consideration because if the app consumes more memory for browsing patches (due to handling large datasets or images), it could slow down the app or cause performance bottlenecks.
+
+Monitoring memory consumption during navigation, interaction with patches, and data loading can help identify if any specific scenarios trigger increased memory usage. For example, fetching multiple patches or displaying high-resolution images could cause temporary spikes in memory usage.
+
+The app shows frequent GC activity with a significant drop in memory usage after each collection, it suggests that the app is doing frequent memory cleanups for the period studied, which may indicate inefficient memory handling or frequent allocations and deallocations.
+
+Recommendations:
+Track memory usage over time: Using LeakCanary or Android Profiler, track memory usage during the Browse Patch Library scenario to see if there are unexpected spikes or consistent increases that don’t decrease after actions (such as scrolling through patches or navigating).
+
+Optimize memory usage: If memory usage is high, consider optimizing the way memory is used for displaying patches. For example, implement image caching or pagination to prevent large amounts of data from being loaded into memory all at once.
+
 - **Threading:** 
+
+<img width="1581" alt="image" src="https://github.com/user-attachments/assets/1c7bafb4-731f-48f7-9023-4559a8d5a747">
+
+
 
 #### Scenario 5: Apply Patch and View Logs
 - **GPU Rendering Analysis:** 
