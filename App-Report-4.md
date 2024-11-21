@@ -9,13 +9,13 @@
 
 ---
 
-**1. Introduction**
+## **1. Introduction**
 
 This report provides a detailed analysis of ReVanced Manager's performance across 10 typical user scenarios. Each scenario has been profiled for GPU rendering, overdrawing, memory management, and threading to understand application efficiency, identify potential bottlenecks, and recommend optimizations.
 
 ---
 
-**2. Scenario Definitions**
+## **2. Scenario Definitions**
 
 The following scenarios capture common user interactions within the ReVanced Manager application, providing a basis for in-depth profiling and performance evaluation.
 
@@ -55,7 +55,7 @@ The following scenarios capture common user interactions within the ReVanced Man
 
 ---
 
-**3. Profiling and Analysis**
+## **3. Profiling and Analysis**
 
 For each scenario, profiling tools were used to evaluate the following performance metrics: GPU rendering, overdrawing, memory management, and threading.
 
@@ -288,3 +288,17 @@ Pink: More than two overdraws (this indicates severe overdraw and should be avoi
 - **Memory Management:** 
 - **Threading:** 
 
+## 4. micro-optimization
+
+
+### a. Identify the micro-optimization strategies usedin the app.
+
+### b. Per each micro-optimization found answer: 
+
+i.What is the micro-optimization? (show snippets of code and also the location in the code) 
+
+ii.Where is it located?
+
+iii.Why is it considered a micro-optimization?iv.Identify the purpose of implementing it. 
+
+### c. Likewise,  you  are  expected  to  identify  parts  of  the  code  that  can  be optimized  and  describe  what  optimization  you  would  do  and  how  that would improve performance.
