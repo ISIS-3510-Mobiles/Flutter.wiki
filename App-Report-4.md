@@ -81,11 +81,14 @@ Micro-Optimizations: Consider optimizing the long-running events associated with
 
 ![Captura de pantalla 2024-11-21 a la(s) 1 18 47 a  m](https://github.com/user-attachments/assets/5eb52685-5790-41fe-9ab1-fb60b6be02a8)
 
-there doesn't seem to be overdrawing in this particular scenario.
+There doesn't seem to be overdrawing in this particular scenario.
 
 Blue: No overdraw (ideal scenario).
+ 
 Green: One overdraw.
+ 
 Red: Two overdraws.
+ 
 Pink: More than two overdraws (this indicates severe overdraw and should be avoided).
 
 - **Memory Management:** 
@@ -136,11 +139,15 @@ When the user browses the patch library, they explore various available patches 
 - **GPU Rendering Analysis:** 
 - **Overdrawing:**
 <img width="1264" alt="Captura de pantalla 2024-11-21 a la(s) 1 22 17 a  m" src="https://github.com/user-attachments/assets/f576e966-ee21-45a9-863d-d325b662158d">
-There doesn't seem to be overdrawing in this scenario.
+
+There doesn't seem to be overdrawing in this particular scenario.
 
 Blue: No overdraw (ideal scenario).
+ 
 Green: One overdraw.
+ 
 Red: Two overdraws.
+ 
 Pink: More than two overdraws (this indicates severe overdraw and should be avoided).
 
 - **Memory Management:**
@@ -167,11 +174,15 @@ In this scenario, the user customizes settings by enabling or disabling specific
 
 https://github.com/user-attachments/assets/239ede6b-aaba-406f-b2b0-61c2e5c1414e
 
-There doesn’t seem to be any overdraw in this particular scenario. 
+
+There doesn't seem to be overdrawing in this particular scenario.
 
 Blue: No overdraw (ideal scenario).
+ 
 Green: One overdraw.
+ 
 Red: Two overdraws.
+ 
 Pink: More than two overdraws (this indicates severe overdraw and should be avoided).
 
 - **Memory Management:**
