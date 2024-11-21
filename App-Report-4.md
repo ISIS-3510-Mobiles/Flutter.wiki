@@ -220,14 +220,19 @@ Based on the threading data from the Browse Patch Library scenario, the app util
 From the profiler output, we can identify several key threads:
 
 RenderThread: This thread is responsible for rendering UI components, which is crucial for smooth animations and transitions within the app.
+
 UI thread: Manages the main user interface and interacts with the rest of the app.
+
 Raster thread: Handles drawing pixel data for the UI.
+
 IO thread: Likely handles network requests or data storage operations.
+
 DartWorker threads: These are used to run Dart asynchronous tasks. Dart workers are commonly used for managing background operations in Flutter applications, such as loading data, performing computations, or interacting with the database.
 
 If there were any potential issues, such as locking on the main thread, they would most likely arise from:
 
 Heavy computations in synchronous Dart code or Java/Kotlin threads that aren’t offloaded to workers.
+
 UI updates that might happen on the main thread after heavy data processing, causing UI freezes or delays.
 
 Multithreading and asynchronous programming significantly improve the performance of the application by ensuring that intensive tasks, like the use of DartWorker threads for asynchronous tasks allows background operations to run without interfering with the UI, improving the responsiveness of the app or RenderThread and RasterThread help offload rendering operations to dedicated threads, ensuring smoother animations and transitions.
@@ -252,6 +257,25 @@ To further optimize, it’s essential to continue monitoring thread usage and en
 In this scenario, the user customizes settings by enabling or disabling specific features within the app. GPU rendering analysis will focus on how quickly the app responds to user interactions in the settings menu and whether any UI elements are delayed in rendering. Overdrawing will be examined to see if the settings menu is causing unnecessary redraws, which could lead to performance issues. Memory management will be evaluated to determine if the settings customization causes excessive memory use or leaks. Threading will be analyzed to observe how the app manages asynchronous tasks when updating settings and whether there are any noticeable delays or freezes due to thread management.
 
 - **GPU Rendering Analysis:** 
+
+<img width="1637" alt="image" src="https://github.com/user-attachments/assets/2ef31889-4dd1-4056-bdb0-3da1118ead6e">
+
+The GPU rendering analysis for Settings Customization suggests that the app is performing adequately, with relatively low GPU usage times and minimal delays. The majority of the time, threads are in a sleeping state, indicating that the app is not overburdening the GPU, which is generally a good sign for overall performance. Most GPU-related events are completing quickly, without noticeable GPU stalls or performance dips.
+
+Strengths:
+
+The app demonstrates several strengths in its GPU usage. Rendering times are kept low, with wall durations for GPU events generally ranging between 450-600 microseconds, indicating that the app isn't overtaxing the GPU for settings customization tasks. Most of the time, threads are idle or in a sleeping state, suggesting efficient resource management. The efficient GPU resource management ensures that the app runs smoothly, with minimal delays and without negatively affecting other system processes.
+
+Potential Problems:
+
+Despite the overall good performance, there are potential areas of concern. The app occasionally spends small amounts of time waiting for the GPU (e.g., events like "waiting for GPU" ranging from 450 μs to 608 μs). While these times are relatively short, any increase in complexity or load could lead to GPU stalls, which may affect responsiveness. Additionally, longer periods of waiting for GPU could become more noticeable if the app handles more complex graphical elements in the future.
+
+Recommendation:
+
+While the app currently seems well-optimized, it is crucial to continue monitoring GPU rendering times during more demanding tasks or as new features are introduced. If you notice any slowdown during graphically intensive operations, consider optimizing the rendering pipeline or profiling GPU usage more closely. Keeping the GPU load balanced and avoiding unnecessary stalls will help maintain smooth performance.
+
+
+
 - **Overdrawing:** 
 
 https://github.com/user-attachments/assets/239ede6b-aaba-406f-b2b0-61c2e5c1414e
@@ -268,7 +292,32 @@ Red: Two overdraws.
 Pink: More than two overdraws (this indicates severe overdraw and should be avoided).
 
 - **Memory Management:**
+
+<img width="1626" alt="image" src="https://github.com/user-attachments/assets/4deb7daf-6dd2-442e-bcb0-4bb724663713">
+
+In the Settings Customization scenario, the app's memory consumption seems well-managed based on the profiler data. There are no direct indications of memory leaks, and the RAM usage is relatively stable. The data provided suggests that memory allocations and deallocations are occurring efficiently, though it's important to verify certain aspects of memory usage to ensure optimal performance.
+
+The profiler data does not show any obvious memory leaks. The memory consumption appears stable with no unusual increases in heap size over time. The number of allocations and deallocations is within expected limits, and there are no signs of excessive retained objects. However, ongoing monitoring is recommended to ensure no latent leaks occur, especially in areas related to settings updates or background tasks.
+
+The app's memory consumption is currently at 392.9 MB, with Java memory accounting for 15.7 MB, and Native memory at 92.9 MB. These figures are within a reasonable range for typical applications. The data suggests that settings customization is not causing excessive memory usage, and the app can handle memory-intensive operations like updating settings or processing background tasks without significant issues.
+
+Interestingly, the Garbage Collector (GC) was not observed to be invoked during the profiling session. This could indicate that memory is being managed efficiently, with objects being deallocated correctly. However, without GC activity, it’s important to ensure that the app does not accumulate memory over time, particularly in scenarios where large datasets or complex operations are involved.
+
+A potential recommendation is to implement regular memory monitoring and ensure that the app calls for garbage collection in case of high memory usage or deep allocations. Libraries like LeakCanary can be integrated for memory leak detection and management.
+
 - **Threading:** 
+
+<img width="1590" alt="image" src="https://github.com/user-attachments/assets/4d7797eb-6fa9-473b-b50f-81d116f97351">
+
+In the Settings Customization scenario, the app makes use of multiple threads to handle various tasks without blocking the main UI thread. Based on the profiler data, there is a clear usage of background threads for performing different operations, such as handling user interactions with the settings and managing updates. This multithreading approach is crucial for maintaining a smooth and responsive user experience during settings customization.
+
+Threads are created for various tasks, with RenderThread dedicated to rendering the UI and the UI thread managing user interaction. Additionally, there are background threads like flutter-worker used to perform asynchronous tasks, which likely include fetching settings, updating preferences, or applying changes. These background threads ensure that the app remains responsive, even when settings are being updated in the background, and that long-running operations don't freeze the UI.
+
+There is no indication of thread locking or contention in the profiler data. The app’s design seems to offload resource-heavy tasks like settings changes or updates to background threads, which prevents the main UI thread from being blocked. However, it’s important to ensure that settings updates, which may involve network requests or database operations, are properly managed in these background threads to avoid any potential UI freeze or lag.
+
+The use of multithreading and asynchronous features improves the app's performance by allowing long-running tasks, such as fetching settings or applying updates, to run in the background without interfering with the UI thread. This contributes to a smoother user experience, particularly during customization where users may expect real-time feedback. The system remains responsive as users interact with different settings options without experiencing delays or unresponsiveness.
+
+To further optimize, it’s essential to continue monitoring thread usage and ensure that long-running tasks are appropriately offloaded to background threads.
 
 #### Scenario 8: Notification Handling
 - **GPU Rendering Analysis:** 
