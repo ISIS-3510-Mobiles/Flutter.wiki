@@ -129,13 +129,13 @@ Optimization Recommendations:
 Thread Management: Review the threads to ensure that no thread is being blocked or overburdened. Specifically, avoid heavy computations or network requests on the main thread, which could lead to janky UI or slow app startup.
 
 
-### Scenario 2: Application Patching Workflow
+#### Scenario 2: Application Patching Workflow
 
 In this scenario, the user utilizes the ReVanced Manager's patching feature to customize an application. The analysis will focus on GPU rendering during the patching process, including animations, progress bars, and UI responsiveness. Overdrawing will be examined for areas with redundant rendering during the patching workflow. Memory management and threading will also be assessed to identify inefficiencies or bottlenecks while the app handles patching tasks, which may involve reading APK files, applying patches, and saving outputs.
 
 ---
 
-#### **GPU Rendering Analysis**
+##### **GPU Rendering Analysis**
 
 During the patching workflow, the GPU workload increases as animations and progress bars are rendered, particularly when the patching process begins. Key observations include:
 
@@ -153,7 +153,7 @@ During the patching workflow, the GPU workload increases as animations and progr
 
 ---
 
-#### **Overdrawing**
+##### **Overdrawing**
 
 The patching workflow involves UI elements like progress bars, status messages, and buttons. Overdraw analysis reveals:
 
@@ -167,7 +167,7 @@ The patching workflow involves UI elements like progress bars, status messages, 
 
 ---
 
-#### **Memory Management**
+##### **Memory Management**
 
 Memory usage increases during the patching workflow as the app loads APK files, applies patches, and generates outputs.
 
@@ -183,7 +183,7 @@ Memory usage increases during the patching workflow as the app loads APK files, 
 
 ---
 
-#### **Threading**
+##### **Threading**
 
 The patching workflow utilizes multiple threads to handle file operations, patching logic, and UI updates.
 
@@ -199,7 +199,7 @@ The patching workflow utilizes multiple threads to handle file operations, patch
 
 ---
 
-#### Summary of Recommendations
+##### Summary of Recommendations
 
 1. **GPU Rendering:** Optimize animations and minimize waiting states in the rendering pipeline during the patching workflow.
 2. **Overdrawing:** Simplify UI layers to reduce overdraw in progress bar regions.
@@ -315,13 +315,13 @@ Multithreading and asynchronous programming significantly improve the performanc
 To further optimize, it’s essential to continue monitoring thread usage and ensure that long-running tasks are appropriately offloaded to background threads.
 
 ---
-### Scenario 5: Apply Patch and View Logs
+#### Scenario 5: Apply Patch and View Logs
 
 In this scenario, the user completes the patching process, applies the patch to the selected app, and reviews the logs for the operation. The analysis will focus on GPU rendering during the patch application and log visualization, the presence of overdrawing in the logs UI, memory usage changes during and after the patch application, and threading for tasks like saving changes and displaying logs.
 
 ---
 
-#### **GPU Rendering Analysis**
+##### **GPU Rendering Analysis**
 
 Applying the patch and viewing logs involves rendering status updates, animations, and potentially complex scrolling elements in the log viewer.
 
@@ -341,7 +341,7 @@ Applying the patch and viewing logs involves rendering status updates, animation
 
 ---
 
-#### **Overdrawing**
+##### **Overdrawing**
 
 The logs screen typically includes a list or text view to display the patching details, along with navigation buttons.
 
@@ -355,7 +355,7 @@ The logs screen typically includes a list or text view to display the patching d
 
 ---
 
-#### **Memory Management**
+##### **Memory Management**
 
 The memory footprint changes as the patch is applied and logs are generated. Key areas of concern include temporary resource allocation for patch application and memory usage for logs.
 
@@ -371,7 +371,7 @@ The memory footprint changes as the patch is applied and logs are generated. Key
 
 ---
 
-#### **Threading**
+##### **Threading**
 
 Applying a patch and viewing logs involves multiple tasks, such as saving changes, generating logs, and rendering the UI.
 
@@ -387,7 +387,7 @@ Applying a patch and viewing logs involves multiple tasks, such as saving change
 
 ---
 
-#### Summary of Recommendations
+##### Summary of Recommendations
 
 1. **GPU Rendering:** Optimize log viewer rendering and transitions to reduce GPU waiting states and improve performance.
 2. **Overdrawing:** Simplify the log viewer's layout to minimize unnecessary overlaps and improve rendering efficiency.
@@ -471,13 +471,13 @@ The use of multithreading and asynchronous features improves the app's performan
 
 To further optimize, it’s essential to continue monitoring thread usage and ensure that long-running tasks are appropriately offloaded to background threads.
 
-### Scenario 8: Notification Handling
+#### Scenario 8: Notification Handling
 
 This scenario involves the app's handling of notifications, such as progress updates, completion alerts, or error messages related to patching or other tasks. The analysis will focus on how the app processes, displays, and updates notifications.
 
 ---
 
-#### **GPU Rendering Analysis**
+##### **GPU Rendering Analysis**
 
 - **Findings:**
   - GPU activity is minimal during notification handling, as most notifications involve static or simple UI elements (e.g., text, icons).
@@ -494,7 +494,7 @@ This scenario involves the app's handling of notifications, such as progress upd
 
 ---
 
-#### **Overdrawing**
+##### **Overdrawing**
 
 - **Findings:**
   - Minimal overdrawing is detected in notification elements (Green: one overdraw), typically due to overlapping backgrounds or shadows.
@@ -506,7 +506,7 @@ This scenario involves the app's handling of notifications, such as progress upd
 
 ---
 
-#### **Memory Management**
+##### **Memory Management**
 
 - **Findings:**
   - Notifications have a negligible impact on memory usage due to their lightweight nature.
@@ -518,7 +518,7 @@ This scenario involves the app's handling of notifications, such as progress upd
 
 ---
 
-#### **Threading**
+##### **Threading**
 
 - **Findings:**
   - Notification handling typically involves minimal threading activity, with most tasks executed on the UI thread.
@@ -530,13 +530,13 @@ This scenario involves the app's handling of notifications, such as progress upd
 
 ---
 
-### Scenario 9: Patch Removal
+#### Scenario 9: Patch Removal
 
 In this scenario, the user removes a previously applied patch. The analysis focuses on the GPU rendering, UI responsiveness during patch removal, memory changes, and threading for file handling and cleanup tasks.
 
 ---
 
-#### **GPU Rendering Analysis**
+##### **GPU Rendering Analysis**
 
 - **Findings:**
   - GPU activity increases briefly during UI updates for the patch removal process, such as status messages or animations.
@@ -552,7 +552,7 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 
 ---
 
-#### **Overdrawing**
+##### **Overdrawing**
 
 - **Findings:**
   - Minor overdraw (Green: one overdraw) is detected in confirmation dialogs or progress indicators.
@@ -564,7 +564,7 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 
 ---
 
-#### **Memory Management**
+##### **Memory Management**
 
 - **Findings:**
   - Memory usage increases slightly during the patch removal process, primarily due to temporary resources for file handling and cleanup tasks.
@@ -577,7 +577,7 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 
 ---
 
-#### **Threading**
+##### **Threading**
 
 - **Findings:**
   - Patch removal involves multiple threads, including file I/O workers and UI update threads.
@@ -591,7 +591,7 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 
 ---
 
-#### Summary of Recommendations
+##### Summary of Recommendations
 
 **For Notification Handling:**
 1. Use lightweight animations and batch updates for dynamic notifications.
