@@ -166,6 +166,7 @@ The patching workflow involves UI elements like progress bars, status messages, 
   - Reduce overdraw in progress bar regions by avoiding unnecessary layering of background and foreground elements.
   - Use flat designs or merge overlapping UI layers to minimize overdraw.
 
+![patcheroverdraw](https://github.com/user-attachments/assets/f71482bc-659e-4949-945d-fd641eaab006)
 
 ---
 
@@ -182,6 +183,7 @@ Memory usage increases during the patching workflow as the app loads APK files, 
   - Profile and optimize native memory usage to reduce the "Others" category, which likely includes temporary buffers and file handling objects.
   - Implement efficient resource cleanup to prevent memory retention after patching tasks.
   - Optimize garbage collection to run more efficiently, especially after large file operations.
+
 ![Memory patching](https://github.com/user-attachments/assets/a18eedb5-e72a-4e42-9ca5-8558e7cb81cd)
 
 ---
@@ -344,6 +346,8 @@ Applying the patch and viewing logs involves rendering status updates, animation
   - Implement efficient text rendering techniques for the log viewer to handle large volumes of data without taxing the GPU.
   - Use lazy loading for logs to improve responsiveness during scrolling.
 
+![apply-patch](https://github.com/user-attachments/assets/2082f2d5-76f4-4f0e-b235-c3642ed55a66)
+
 ---
 
 ##### **Overdrawing**
@@ -373,6 +377,9 @@ The memory footprint changes as the patch is applied and logs are generated. Key
   - Implement efficient memory management for temporary resources during patch application, ensuring proper cleanup post-operation.
   - Compress or limit the amount of log data retained in memory, offloading it to disk or a temporary cache as necessary.
   - Analyze memory allocation patterns to identify potential leaks or inefficient resource handling in the patching and logging modules.
+
+
+![memory-apply](https://github.com/user-attachments/assets/01ff893b-e42c-4d34-b7f1-8dd6a2e15faf)
 
 ---
 
@@ -497,6 +504,8 @@ This scenario involves the app's handling of notifications, such as progress upd
   - Use lightweight animation techniques for notification transitions to reduce GPU load.
   - Batch updates for progress notifications to avoid excessive redraws.
 
+
+
 ---
 
 ##### **Overdrawing**
@@ -509,6 +518,8 @@ This scenario involves the app's handling of notifications, such as progress upd
   - Simplify notification layouts by avoiding unnecessary layers, such as semi-transparent overlays or excessive shadows.
   - Ensure efficient layering for custom notifications to reduce overdraw.
 
+
+![notifications-draw](https://github.com/user-attachments/assets/15a51415-8e92-4b50-87f9-6f40a15c3e39)
 ---
 
 ##### **Memory Management**
@@ -554,6 +565,7 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 - **Optimization Recommendations:**
   - Simplify animations or transitions during patch removal to reduce GPU workload.
   - Optimize the rendering pipeline to handle simultaneous UI updates and background operations efficiently.
+![image](https://github.com/user-attachments/assets/a477a570-4513-40bb-82b5-85d251c4fd83)
 
 ---
 
@@ -566,10 +578,11 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 - **Optimization Recommendations:**
   - Streamline UI layouts for patch removal dialogs or progress indicators to minimize overlapping elements.
   - Avoid using semi-transparent overlays unless necessary.
-
+![deletedownload](https://github.com/user-attachments/assets/692546b8-275d-4cea-aeaf-b78e83abcb41)
 ---
 
 ##### **Memory Management**
+
 
 - **Findings:**
   - Memory usage increases slightly during the patch removal process, primarily due to temporary resources for file handling and cleanup tasks.
@@ -579,6 +592,7 @@ In this scenario, the user removes a previously applied patch. The analysis focu
 - **Optimization Recommendations:**
   - Optimize file handling routines to minimize temporary buffer usage during patch removal.
   - Ensure efficient garbage collection and cleanup of temporary resources post-removal.
+![image](https://github.com/user-attachments/assets/cfdc0bdf-ee39-439d-8206-ed6e4e6b9341)
 
 ---
 
@@ -594,8 +608,12 @@ In this scenario, the user removes a previously applied patch. The analysis focu
   - Use thread pooling for repetitive file I/O tasks to reduce overhead.
   - Ensure proper synchronization between background tasks and the UI thread to maintain responsiveness.
 
----
 
+
+![cpu-patch](https://github.com/user-attachments/assets/0eba5d74-ec4d-4108-8863-debb511e1616)
+
+
+---
 
 #### Scenario 10: Background Synchronization
 - **GPU Rendering Analysis:** 
