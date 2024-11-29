@@ -23,7 +23,15 @@ https://github.com/user-attachments/assets/2798f2f1-c1fc-4912-94e8-8a068100c6b2
 
 <img src="https://github.com/user-attachments/assets/dae52277-032e-4734-b79c-deba4b359738" width="400" />
 
-#### c.
+### Visualization of Profile Picture Customization Data for Business Question
+
+#### c. Visualization of Profile Picture Customization Data Using Tableau
+- **Issue**: Analyzing the importance of profile customization based on user interaction data required clearer visual representation to understand its impact on engagement and personalization in EcoStyle.
+- **Resolution**: Data related to profile picture updates was visualized using Tableau, highlighting metrics such as the number of users who utilized the feature and the average number of profile picture changes per user. This visualization enables a deeper understanding of how profile customization contributes to user experience and retention.
+- **Verification**: Tableau dashboards illustrating the data analysis and insights are included. These dashboards demonstrate key patterns, such as the proportion of users engaging with the feature and the frequency of profile updates, supporting the importance of customization for user engagement.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/47a04b9f-1381-4b5d-84a3-f39170a1ce82">
+
 
 #### d.
 
