@@ -3,6 +3,33 @@
 ### 1. Implementation of Sprint 2 and Sprint 3 Features
 - **Description**: Implement all features from Sprint 2 and Sprint 3 if not done already. If any feature needs to be modified or improved based on feedback from the oral exam, make those adjustments.
 
+#### a. Caching System Enhancement for Profile Viewing
+- **Issue**: During the feedback session, it was highlighted that the caching system did not function properly when viewing a profile in airplane mode.
+- **Resolution**: The caching system has been updated to ensure that profile data can be accessed seamlessly, even in offline mode. This update enhances the app’s ability to provide a consistent user experience without interruptions.
+- **Verification**: A demonstration of the fixed caching system while viewing a profile in airplane mode has been recorded. 
+
+
+https://github.com/user-attachments/assets/fbe89d63-ebdc-4e57-bfb7-47c0888c899d
+
+
+
+#### b. Addition of Dynamic Labels in Login and Register Views
+- **Issue**: It was noted that the app lacked dynamic labels for data input fields in both the login and register views.
+- **Resolution**: Dynamic labels have been added to improve the user experience by providing real-time feedback while the user is inputting data. This feature ensures that users have clear guidance as they fill out forms, enhancing the overall usability of these views.
+- **Verification**: Screenshots and a video showcasing the implementation of dynamic labels in the login and register views are provided. 
+
+
+https://github.com/user-attachments/assets/2798f2f1-c1fc-4912-94e8-8a068100c6b2
+
+<img src="https://github.com/user-attachments/assets/dae52277-032e-4734-b79c-deba4b359738" width="400" />
+
+#### c.
+
+#### d.
+
+#### e.
+
+
 ### 2. App Value Proposition
 - **Description**: Propose and justify the value proposition of your app based on implemented features, implemented business questions (BQs), proposed revenue model, and collected data.
 - **Evaluation**: This will be assessed in the Wiki.
