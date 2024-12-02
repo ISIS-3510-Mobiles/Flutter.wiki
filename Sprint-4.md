@@ -111,7 +111,7 @@ In essence, EcoStyle is more than just a second-hand clothing app; it's a commun
 
 #### Question: How effectively is the ‘Events’ feature being utilized by users, and what potential benefits or drawbacks could arise from removing or redesigning it?
 
-To answer the type 3 question about the effectiveness of the 'Events' feature and the potential benefits or drawbacks of removing or redesigning it, a pipeline can be structured as follows:
+
 
 ##### 1. **Data Collection**
    - **User Engagement Metrics:** Track user interactions with the Events feature. This includes the number of views, clicks, and shares of event details, as well as the number of users who sign up or RSVP for events.
