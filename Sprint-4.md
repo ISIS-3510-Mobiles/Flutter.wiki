@@ -33,15 +33,28 @@ https://github.com/user-attachments/assets/2798f2f1-c1fc-4912-94e8-8a068100c6b2
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/47a04b9f-1381-4b5d-84a3-f39170a1ce82">
 
 
-#### d.
+#### d.- **Issue**: Lorem ipsum in checkout view
+- **Resolution**: Fetched data from logged in user.
+- **Verification**: 
+![Checkout with user address](https://github.com/user-attachments/assets/684a9c5d-55e7-4037-b919-81f6b9450c9c)
 
 #### e.
 
 
 ### 2. App Value Proposition
-- **Description**: Propose and justify the value proposition of your app based on implemented features, implemented business questions (BQs), proposed revenue model, and collected data.
-- **Evaluation**: This will be assessed in the Wiki.
-- **Max Points**: 10 points
+EcoStyle offers a unique, holistic platform that brings together students, faculty, and administrative staff, creating a vibrant community-driven marketplace for second-hand clothing. The platform's core value proposition is built around three main pillars: affordability, sustainability, and community engagement.
+
+1. **Community-Driven**: Unlike existing second-hand platforms, EcoStyle is tailored specifically to universities, allowing students, faculty, and admin staff to interact and build trust within a closed, reliable ecosystem. By connecting users from the same institution, it fosters a sense of belonging and security, ensuring transparency in transactions.
+
+2. **Sustainability Insights**: EcoStyle sets itself apart by integrating real-time sustainability tracking that quantifies the environmental impact of each purchase. Users can track the amount of waste they've reduced, carbon emissions saved, and other eco-friendly metrics. This data-driven approach not only reinforces the platform’s mission but also rewards users for making environmentally conscious decisions, offering incentives like badges or discounts for sustainable shopping behaviors.
+
+3. **DIY Inspiration**: Beyond buying and selling, EcoStyle fosters creativity and sustainability through DIY inspiration. Users can access tutorials, upcycling ideas, and creative tips on how to repurpose their second-hand finds, making EcoStyle more than just a marketplace—it's a hub for promoting sustainable fashion practices.
+
+4. **Affordability with a Personalized Touch**: Unlike traditional second-hand marketplaces, EcoStyle includes curated recommendations based on users’ style preferences, ensuring a seamless shopping experience. By focusing on affordability and convenience, EcoStyle becomes an easy choice for students and faculty alike, looking to maintain their style without breaking the bank.
+
+5. **Trust through Verified Users**: Each member of the EcoStyle community is linked to their university, whether student, faculty, or admin, creating an additional layer of trust and accountability. Verified sellers and buyer ratings further enhance the platform’s reliability, making it safer than broader public marketplaces.
+
+In essence, EcoStyle is more than just a second-hand clothing app; it's a community-powered platform that empowers users to make ethical, affordable, and eco-friendly fashion choices while connecting with peers across the university. The combination of sustainability tracking, community engagement, and creative resources make it a distinctive and compelling alternative to existing solutions in the market.
 
 ### 3. Micro-Optimization Strategies
 - **Description**: Design, implement, and justify micro-optimization strategies within the app.
@@ -56,14 +69,22 @@ https://github.com/user-attachments/assets/2798f2f1-c1fc-4912-94e8-8a068100c6b2
 - **Max Points**: 40 points
 
 ### 4. Implementation of New Features
-- **Description**: Implement X new features in the app. These features must be different from those implemented in Sprint 2 and Sprint 3.
-- **Evaluation**: During the Viva-voce (oral exam).
-- **Note**: If you are a group of X, X features must be implemented in total; each member must implement at least one.
 
-#### Sub-requirements:
+#### Features implemented previously:
+##### Sprint 2: 
+- login and profile
+- cart and checkout
+- list and detail for products
+##### Sprint 3: 
+- Edit profile and email cache for login
+- Sustainability, add items and Cart local storage
+- Multi threading to load items faster
+
+#### New features:
 - **a. Multi-threading/Concurrency Strategy**:
-  - **Description**: Implement at least one feature that utilizes a multi-threading/concurrency strategy on both platforms.
-  - **Max Points**: 20 points
+  - **Description**: The team enhanced the feature for displaying upcoming events in the Ecostyle app by incorporating multi-threading using `Futures`. They used asynchronous programming to fetch event data from Firebase in parallel with other tasks, ensuring that the UI remains responsive while data is being retrieved. By leveraging `FutureBuilder` widgets, they handled multiple asynchronous calls (such as checking for network connectivity and fetching event details) concurrently, improving the app's performance. The use of `Futures` also ensured that the event data is fetched without blocking the main thread, providing a smoother and more efficient user experience even with large datasets or slow network conditions.
+
+![Event feature](https://github.com/user-attachments/assets/d8e52621-7b21-4418-a055-a3c6dc5206e2)
 
 - **b. Local Storage Strategy**:
   - **Description**: Implement at least one feature that manages local storage on both platforms.
@@ -74,19 +95,56 @@ https://github.com/user-attachments/assets/2798f2f1-c1fc-4912-94e8-8a068100c6b2
   - **Max Points**: 20 points
 
 - **d. Eventual Connectivity Strategy**:
-  - **Description**: Implement an eventual connectivity strategy for all app functionalities.
-  - **Max Points**: 20 points
+  - For the event feature, we used a memory cache to keep the events when loaded even if connectivity is lost
+  - Local Storage
+  - cache
 
 ### 5. Implementation of New Views
-- **Description**: Implement X views in total, which must be different from those implemented in Sprint 2.
-- **Evaluation**: During the Viva-voce.
-- **Note**: If you are a group of X, X views must be implemented in total; each member must implement at least one view.
+  - The Events view in the Ecostyle app displays a list of upcoming sustainability-related events, showing essential details such as the event title, date, time, location, and description. Each event is presented in a card with a green background, allowing users to easily browse and learn more about the events.
+![Event feature](https://github.com/user-attachments/assets/d8e52621-7b21-4418-a055-a3c6dc5206e2)
+
+
 
 ### 6. Implementation of New Business Questions (BQs)
-- **Description**: Implement X business questions (BQs) that are different from those in Sprint 2 and Sprint 3.
-- **Evaluation**: During the Viva-voce.
-- **Note**: If you are a group of X, X BQs must be implemented in total; each member must implement at least one.
-- **Suggestion**: Ideally, the questions should come from the Sprint 1 definition deliverable. If modified, the maximum number of questions per type should match Sprint 1.
+- **Description**: 
+
+
+#### Question: How effectively is the ‘Events’ feature being utilized by users, and what potential benefits or drawbacks could arise from removing or redesigning it?
+
+To answer the type 3 question about the effectiveness of the 'Events' feature and the potential benefits or drawbacks of removing or redesigning it, a pipeline can be structured as follows:
+
+##### 1. **Data Collection**
+   - **User Engagement Metrics:** Track user interactions with the Events feature. This includes the number of views, clicks, and shares of event details, as well as the number of users who sign up or RSVP for events.
+   - **User Feedback:** Gather qualitative data through surveys, in-app feedback forms, or user interviews to understand how users perceive the Events feature.
+   - **User Retention and Behavior:** Analyze retention rates and app behavior data to identify if users who engage with events are more likely to return to the app.
+
+##### 2. **Data Analysis**
+   - **Event Popularity Analysis:** Analyze which events receive the most engagement (e.g., views, sign-ups, etc.) and whether the type of event (e.g., sustainability conference vs. clothing swap) correlates with higher user engagement.
+   - **User Feedback Sentiment Analysis:** Evaluate the sentiment of feedback to determine if users find the feature useful, confusing, or unnecessary.
+   - **Comparative Analysis:** Compare user engagement with the Events feature against other key features in the app (e.g., product browsing, shopping cart usage) to assess the feature's relative importance.
+
+##### 3. **Impact Assessment**
+   - **Benefits of Keeping the Events Feature:**
+     - Identify how events help build community engagement around sustainability initiatives, foster brand loyalty, or increase app usage.
+     - Highlight how the feature contributes to achieving app goals (e.g., increasing user participation in eco-friendly activities, promoting environmental awareness).
+   - **Drawbacks of Keeping the Events Feature:**
+     - Assess if the feature creates clutter, diverts attention from more critical features, or adds complexity without substantial user engagement.
+     - Investigate if users are overwhelmed by too many events or if they fail to see value in the feature.
+   - **Benefits of Removing/Redesigning the Events Feature:**
+     - Determine if simplifying the feature or removing it would streamline the user experience, reduce app complexity, or redirect resources toward more impactful features.
+     - Consider if redesigning the feature to be more personalized or localized (e.g., suggesting events based on user preferences) could improve engagement.
+   - **Drawbacks of Removing/Redesigning the Events Feature:**
+     - Evaluate the potential loss of a community-building tool and how it might affect brand identity or user loyalty.
+     - Assess if removing the feature could alienate users who value sustainability events and reduce the app's overall appeal.
+
+##### 4. **Recommendations**
+   - Based on the data analysis and impact assessment, provide recommendations for whether to keep, remove, or redesign the Events feature.
+   - Suggest possible improvements if the feature should be retained (e.g., better event curation, enhanced notifications, more interactive features).
+   - Provide rationale based on user behavior data, engagement trends, and business objectives.
+
+##### 5. **Continuous Monitoring and Adjustment**
+   - Propose an ongoing evaluation strategy to monitor how changes to the Events feature (if any) affect user behavior and engagement.
+   - Recommend A/B testing for any redesigns or new feature variants to ensure that the changes have a positive impact.
 
 ### 7. Documentation in the Wiki
 - **Description**: List all functionalities and design details implemented for this sprint. Failure to document means you cannot present the oral exam and will receive a score of 0 for both the deliverable and oral exam.
