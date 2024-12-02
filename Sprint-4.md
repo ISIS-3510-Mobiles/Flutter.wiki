@@ -57,16 +57,12 @@ EcoStyle offers a unique, holistic platform that brings together students, facul
 In essence, EcoStyle is more than just a second-hand clothing app; it's a community-powered platform that empowers users to make ethical, affordable, and eco-friendly fashion choices while connecting with peers across the university. The combination of sustainability tracking, community engagement, and creative resources make it a distinctive and compelling alternative to existing solutions in the market.
 
 ### 3. Micro-Optimization Strategies
-- **Description**: Design, implement, and justify micro-optimization strategies within the app.
-  - **Steps**:
-    - Evaluate app performance using profiling tools before implementing the optimization.
-    - Implement the optimization.
-    - Re-test the modified features using profiling tools.
-- **Evaluation**: This will be assessed in the Wiki and must include:
-  - Code and results before optimization.
-  - Code snippets for the implementation.
-  - Profiling tool results after the optimization.
-- **Max Points**: 40 points
+
+#### **Optimized Payment Method Selection**
+   - **Optimization:** Instead of re-rendering the entire screen when a user selects a payment method, only update the affected widget (the payment method section). This can be achieved using state management to trigger targeted UI updates.
+   - **Benefit:** This reduces unnecessary rebuilds of the entire checkout screen, improving performance and making the user experience more responsive when selecting or switching payment methods.
+
+
 
 ### 4. Implementation of New Features
 
