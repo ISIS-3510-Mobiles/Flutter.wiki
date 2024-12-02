@@ -33,12 +33,12 @@ https://github.com/user-attachments/assets/2798f2f1-c1fc-4912-94e8-8a068100c6b2
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/47a04b9f-1381-4b5d-84a3-f39170a1ce82">
 
 
-#### d.- **Issue**: Lorem ipsum in checkout view
+#### d. Checkout view
+- **Issue**: Lorem ipsum in checkout view
 - **Resolution**: Fetched data from logged in user.
 - **Verification**: 
 ![Checkout with user address](https://github.com/user-attachments/assets/684a9c5d-55e7-4037-b919-81f6b9450c9c)
 
-#### e.
 
 
 ### 2. App Value Proposition
