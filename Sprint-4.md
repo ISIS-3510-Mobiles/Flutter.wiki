@@ -197,6 +197,17 @@ Future<void> _loadUserProfile() async {
 ![Event feature](https://github.com/user-attachments/assets/d8e52621-7b21-4418-a055-a3c6dc5206e2)
 
 
+ - Description of the New Views: Orders and Order Detail
+Orders View: The Orders View is designed to present a comprehensive overview of the user's past orders. Upon entering this view, users are greeted with a list of their orders, displaying key details such as the order date, total amount, status, and payment method. Each order is represented as a card that users can tap to get more information. The view includes an intuitive layout with sections that display images and information about the items in each order, enabling users to quickly scan their past purchases. The app leverages caching to ensure that users can access their order data even when offline, providing a seamless experience regardless of connectivity.
+
+<img src="https://github.com/user-attachments/assets/41f41410-c465-4e79-bd7c-d961685f9a5e" width="400" />
+
+
+ - Order Detail View: The Order Detail View offers an in-depth look at a specific order. When a user taps on an order in the Orders View, they are navigated to the Order Detail View, which displays comprehensive information about that particular order. This includes a breakdown of each item, its image, title, and price, as well as any additional details like item quantities or special notes. The view is designed with user engagement in mind, ensuring that all relevant information is easy to read and visually appealing. This detail view can be accessed offline due to the caching strategy implemented, allowing users to review their order history without interruption.
+
+<img src="https://github.com/user-attachments/assets/d097b237-ecc7-43de-848e-9994b5820f5a" width="400" />
+
+
 
 ### 6. Implementation of New Business Questions (BQs)
 - **Description**: 
