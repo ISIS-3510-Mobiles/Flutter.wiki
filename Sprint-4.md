@@ -135,8 +135,15 @@ Optimizing payment method selection through targeted state updates not only impr
 ![Event feature](https://github.com/user-attachments/assets/d8e52621-7b21-4418-a055-a3c6dc5206e2)
 
 - **b. Local Storage Strategy**:
-  - **Description**: Implement at least one feature that manages local storage on both platforms.
-  - **Max Points**: 20 points
+  - **Description**: The team optimized the EcoStyle app by integrating local memory storage to enhance the functionality of the ListItemsView. They implemented a caching mechanism to store details of the last five viewed items directly on the device, ensuring quick access without relying on network requests. Additionally, they used local storage to save user preferences, allowing the app to retain these preferences even when the application is closed. Upon reopening, the app leverages this stored data to sort and display products based on the user’s interests, ensuring a consistent and personalized experience.
+
+```dart
+// Guardar datos en local storage
+Future<void> _saveRecentlyViewedItems() async {
+  final prefs = await SharedPreferences.getInstance();
+  prefs.setString('recentlyViewedItems', jsonEncode(recentlyViewedItems));
+}
+```
 
 - **c. Caching Strategy**:
 
