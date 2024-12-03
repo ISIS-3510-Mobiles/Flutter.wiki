@@ -138,12 +138,45 @@ Optimizing payment method selection through targeted state updates not only impr
   - **Description**: The team optimized the EcoStyle app by integrating local memory storage to enhance the functionality of the ListItemsView. They implemented a caching mechanism to store details of the last five viewed items directly on the device, ensuring quick access without relying on network requests. Additionally, they used local storage to save user preferences, allowing the app to retain these preferences even when the application is closed. Upon reopening, the app leverages this stored data to sort and display products based on the user’s interests, ensuring a consistent and personalized experience.
 
 ```dart
+// Cargar datos desde local storage
+  Future<void> _loadRecentlyViewedItems() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? storedItems = prefs.getString('recentlyViewedItems');
+    if (storedItems != null) {
+      setState(() {
+        recentlyViewedItems = List<Map<String, dynamic>>.from(
+          jsonDecode(storedItems),
+        );
+      });
+    }
+  }
+```
+
+```dart
 // Guardar datos en local storage
 Future<void> _saveRecentlyViewedItems() async {
   final prefs = await SharedPreferences.getInstance();
   prefs.setString('recentlyViewedItems', jsonEncode(recentlyViewedItems));
 }
 ```
+
+```dart
+void _viewItem(BuildContext context, Map<String, dynamic> item) {
+    _getUserLocation();
+    //_logCategoryView(item['category']); // Llama a la función para enviar el evento
+
+    List<Map<String, dynamic>> orderedItems = _orderByLocation(userPosition, original_items);
+    setState(() {
+      // Agrega el producto a la lista de últimos vistos
+      if (recentlyViewedItems.length >= 5) {
+        recentlyViewedItems.removeAt(0); // Elimina el más antiguo si ya hay 5
+      }
+      recentlyViewedItems.add(item);
+      _saveRecentlyViewedItems(); // Guardar cambios
+     [...]
+
+```
+
 
 - **c. Caching Strategy**:
 
