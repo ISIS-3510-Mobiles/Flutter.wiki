@@ -126,13 +126,71 @@ Optimizing payment method selection through targeted state updates not only impr
   - **Max Points**: 20 points
 
 - **c. Caching Strategy**:
-  - **Description**: Implement at least one feature that includes a caching strategy in the app. In a group of 5, this feature could be implemented in only one platform.
-  - **Max Points**: 20 points
+
+  - **Description**: Caching Strategy in the Orders View of EcoStyle
+To ensure the availability of order information even when offline, a caching strategy has been implemented in the EcoStyle app. This feature uses the shared_preferences library to locally store the order data retrieved from Firebase, allowing users to access the data without an internet connection.
+
+When the app starts, it checks for cached order data. If the data is available, it loads and processes it to convert date fields into DateTime objects. If there is no cached data or if an internet connection is active, the app retrieves the data from Firebase, saves it to the cache, and then displays it.
+
+
+https://github.com/user-attachments/assets/7fb08ef1-37a1-4311-929d-4b40be7eb545
+
+```dart
+Future<void> _loadOrders() async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  String? cachedOrders = prefs.getString('cachedOrders');
+
+  if (cachedOrders != null) {
+    // Load data from cache
+    List<Map<String, dynamic>> cachedList = List<Map<String, dynamic>>.from(
+      json.decode(cachedOrders).map((item) => Map<String, dynamic>.from(item)),
+    );
+    // Convert stored date strings back to DateTime objects
+    cachedList = cachedList.map((order) {
+      if (order['orderDate'] != null) {
+        order['orderDate'] = DateTime.parse(order['orderDate']);
+      }
+      return order;
+    }).toList();
+
+    setState(() {
+      orders = cachedList;
+      isLoading = false;
+    });
+  }
+}
+```
+
 
 - **d. Eventual Connectivity Strategy**:
-  - For the event feature, we used a memory cache to keep the events when loaded even if connectivity is lost
-  - Local Storage
-  - cache
+
+ Eventual Connectivity Strategy
+To enhance the app's performance and usability, we implemented a memory cache that ensures the app retains data even when connectivity is lost. This strategy allows the app to provide a seamless user experience by storing essential information locally when it's loaded, so users can access it even when offline. We utilized local storage with the help of SharedPreferences to store cached data securely and efficiently.
+
+For example, in the Orders View, when the orders are fetched from Firebase, they are cached in memory. If the user loses connectivity, the app can still load the cached data and display the orders without interruption. Similarly, in the Profile View, user data is stored locally, allowing users to view their profile information even when offline. This strategy ensures that the app remains functional and user-friendly, providing a robust offline experience.
+
+here's an example:
+
+```dart
+
+Future<void> _loadUserProfile() async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  String? cachedProfile = prefs.getString('cachedProfile');
+
+  if (cachedProfile != null) {
+    // Load cached profile data
+    Map<String, dynamic> cachedData = Map<String, dynamic>.from(
+      json.decode(cachedProfile),
+    );
+
+    setState(() {
+      userProfile = cachedData;
+      isLoading = false;
+    });
+  }
+}
+```
+
 
 ### 5. Implementation of New Views
   - The Events view in the Ecostyle app displays a list of upcoming sustainability-related events, showing essential details such as the event title, date, time, location, and description. Each event is presented in a card with a green background, allowing users to easily browse and learn more about the events.
