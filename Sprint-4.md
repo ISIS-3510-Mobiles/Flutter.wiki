@@ -80,7 +80,14 @@ GPU:
 
 Continuing with the optimizations, a comprehensive GPU Rendering Analysis identified inefficiencies like excessive overdraw and prolonged frame rendering times, which were negatively affecting responsiveness. Overdraw—where pixels are rendered multiple times unnecessarily—was specifically addressed in the Orders and Profile views. By optimizing the widget tree, reducing overlapping layers, and ensuring that rendering tasks are focused only on visible and relevant UI components, GPU workload was significantly reduced. Additional adjustments, such as flattening widget hierarchies and employing efficient scrolling mechanisms, resulted in smoother animations and more stable frame rates across the app.
 
+We also fixed overdrawn across the new deals view, the list view and the detail view.
 
+<img width="501" alt="Captura de pantalla 2024-12-02 a la(s) 11 36 38 p  m" src="https://github.com/user-attachments/assets/44f3d8fe-eab8-470c-966f-d9bb9da5eb77">
+<img width="496" alt="Captura de pantalla 2024-12-02 a la(s) 11 36 45 p  m" src="https://github.com/user-attachments/assets/612c4ac8-87b4-40b8-bc78-2ff7987be5d2">
+<img width="510" alt="Captura de pantalla 2024-12-02 a la(s) 11 36 53 p  m" src="https://github.com/user-attachments/assets/054edf67-4be7-412e-93c2-25d20a2b5820">
+<img width="499" alt="Captura de pantalla 2024-12-02 a la(s) 11 38 36 p  m" src="https://github.com/user-attachments/assets/7d9e3f63-25b4-4531-a083-b0c12d70b977">
+<img width="253" alt="Captura de pantalla 2024-12-02 a la(s) 11 38 48 p  m" src="https://github.com/user-attachments/assets/b46de32a-6da8-4f96-a55d-8507dcb3b764">
+<img width="229" alt="Captura de pantalla 2024-12-02 a la(s) 11 39 00 p  m" src="https://github.com/user-attachments/assets/4f007951-8062-4360-b5a6-c4dbca0762b6">
 
 In parallel, Memory Management enhancements were applied to minimize excessive memory consumption and prevent potential leaks. Optimized data caching strategies, including efficient use of shared_preferences for storing local data, were implemented to ensure responsiveness even in offline scenarios. Lazy loading techniques for UI components and assets further reduced memory overhead by loading only the content needed at any given moment. Unused resources and assets were cleared proactively, ensuring the app runs efficiently, even on resource-constrained devices. Together, these GPU, overdraw, and memory management optimizations contribute to a faster, more stable, and responsive user experience.
 
