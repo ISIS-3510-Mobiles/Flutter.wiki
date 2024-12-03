@@ -78,6 +78,19 @@ GPU:
 ![image](https://github.com/user-attachments/assets/d3695ab6-097d-4c5c-8f8e-daf38940ce49)
 ![image](https://github.com/user-attachments/assets/b8a54945-3b41-478a-956a-e9460f7bd98d)
 
+Continuing with the optimizations, a comprehensive GPU Rendering Analysis identified inefficiencies like excessive overdraw and prolonged frame rendering times, which were negatively affecting responsiveness. Overdraw—where pixels are rendered multiple times unnecessarily—was specifically addressed in the Orders and Profile views. By optimizing the widget tree, reducing overlapping layers, and ensuring that rendering tasks are focused only on visible and relevant UI components, GPU workload was significantly reduced. Additional adjustments, such as flattening widget hierarchies and employing efficient scrolling mechanisms, resulted in smoother animations and more stable frame rates across the app.
+
+
+
+In parallel, Memory Management enhancements were applied to minimize excessive memory consumption and prevent potential leaks. Optimized data caching strategies, including efficient use of shared_preferences for storing local data, were implemented to ensure responsiveness even in offline scenarios. Lazy loading techniques for UI components and assets further reduced memory overhead by loading only the content needed at any given moment. Unused resources and assets were cleared proactively, ensuring the app runs efficiently, even on resource-constrained devices. Together, these GPU, overdraw, and memory management optimizations contribute to a faster, more stable, and responsive user experience.
+
+<img width="266" alt="image" src="https://github.com/user-attachments/assets/9705c4b4-b9d9-47b5-81dd-1dae973caea2">
+
+<img width="809" alt="image" src="https://github.com/user-attachments/assets/31b31d4d-ab87-4e6e-84c6-18b1346a0489">
+
+<img width="494" alt="image" src="https://github.com/user-attachments/assets/7488b25b-d752-4ae2-8c41-8a38356823ec">
+
+
 2. **Lower CPU Usage:**
    - **CPU Load in Full Screen Rebuilds:** When the entire screen is rebuilt on every state change, the CPU is responsible for recalculating and re-rendering the whole widget tree, which can be resource-intensive, especially on devices with limited processing power. This can lead to sluggish performance and a less responsive UI.
    - **Targeted Updates:** By updating only the relevant part of the UI (the payment method section), the CPU's workload is dramatically reduced. The CPU only has to manage a smaller state update, leading to less processing time per frame and a more efficient use of resources.
