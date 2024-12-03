@@ -216,7 +216,6 @@ Orders View: The Orders View is designed to present a comprehensive overview of 
 #### Question: How effectively is the ‘Events’ feature being utilized by users, and what potential benefits or drawbacks could arise from removing or redesigning it?
 
 
-
 ##### 1. **Data Collection**
    - **User Engagement Metrics:** Track user interactions with the Events feature. This includes the number of views, clicks, and shares of event details, as well as the number of users who sign up or RSVP for events.
    - **User Feedback:** Gather qualitative data through surveys, in-app feedback forms, or user interviews to understand how users perceive the Events feature.
@@ -249,6 +248,48 @@ Orders View: The Orders View is designed to present a comprehensive overview of 
 ##### 5. **Continuous Monitoring and Adjustment**
    - Propose an ongoing evaluation strategy to monitor how changes to the Events feature (if any) affect user behavior and engagement.
    - Recommend A/B testing for any redesigns or new feature variants to ensure that the changes have a positive impact.
+
+
+### Type 3 - Features Analysis
+* Are users more likely to view detailed information about orders or simply browse their order list? And do users frequently use the offline capability of the Orders View?
+
+By analyzing user behavior, we have determined whether users are interested in in-depth order details or if a simpler summary view is sufficient. Additionally, we have assessed how valuable the caching strategy is for maintaining usability without internet connectivity.
+
+#### 1. Data Collection
+- **User Engagement Metrics**: We have tracked user interactions with the Orders View, including the number of times users open the Orders View, how often they click on order details, and how often they browse through the order list without tapping on individual items.
+- **Offline Capability Usage**: We have measured how frequently users access and view orders without an internet connection to understand the offline functionality's effectiveness.
+- **User Feedback**: We have collected qualitative data through in-app feedback forms and surveys to gather insights into users’ satisfaction with the Orders View and its offline capabilities.
+- **User Retention and Behavior**: We analyzed the retention rates of users who frequently interact with the Orders View compared to those who do not. We also tracked how this feature impacted overall app usage and session length.
+
+#### 2. Data Analysis
+- **Engagement Pattern Analysis**: We determined whether users are more likely to view detailed information about their orders or if they prefer to browse through a summary list. Interaction rates for each type of view were analyzed to identify user preferences.
+- **Offline Capability Utilization Analysis**: We identified how often users relied on the offline feature and assessed whether this usage justified its inclusion and potential improvements.
+- **User Feedback Sentiment Analysis**: We reviewed feedback to gauge whether users find the Orders View and its offline capability useful or if they feel it is redundant.
+- **Comparative Analysis**: We compared the engagement data of the Orders View to other views, such as the Profile View, to understand its relative importance and influence on user behavior.
+
+#### 3. Impact Assessment
+### Benefits of Keeping the Orders View and Offline Capability:
+- Enhances the user experience by providing quick access to order details, supporting decision-making, and promoting user trust in the app.
+- The offline feature supports users who may have intermittent connectivity, ensuring they can still view their past orders.
+
+#### Drawbacks of Keeping the Orders View and Offline Capability:
+- Evaluated whether the offline functionality created additional development and maintenance complexity or if it was underutilized.
+- Assessed if the Orders View distracted from more important features or contributed to user overload.
+
+#### Benefits of Removing/Redesigning the Orders View:
+- Determined if simplifying the Orders View to show only essential order information or redesigning it to make it more interactive would improve user engagement and streamline the app's interface.
+- Considered whether reducing the offline capabilities would free up resources for other critical features or improvements.
+
+#### Drawbacks of Removing/Redesigning the Orders View:
+- Evaluated the impact on user satisfaction if the Orders View was removed or simplified too much, potentially reducing user loyalty.
+- Assessed the loss of convenience for users who frequently used the Orders View, particularly those who relied on the offline functionality.
+
+#### 4. Recommendations
+- **Keep the Orders View and Offline Capability**: Based on data analysis and user behavior, we have decided to retain the feature as user engagement metrics indicate its value, and feedback supports its continued use.
+- **Improve the Orders View**: Since engagement data showed a preference for the order list over detailed views, we have simplified the layout and enhanced search and filtering options. The offline feature was optimized for better performance to meet user needs.
+- **Redesign Strategy**: The Orders View was redesigned with a focus on enhancing the user experience while maintaining functionality both online and offline, leading to a more streamlined and effective feature.
+
+
 
 ### 7. Documentation in the Wiki
 - **Description**: List all functionalities and design details implemented for this sprint. Failure to document means you cannot present the oral exam and will receive a score of 0 for both the deliverable and oral exam.
