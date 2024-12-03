@@ -253,12 +253,14 @@ Future<void> _loadUserProfile() async {
 
 
 ### 5. Implementation of New Views
-  - The Events view in the Ecostyle app displays a list of upcoming sustainability-related events, showing essential details such as the event title, date, time, location, and description. Each event is presented in a card with a green background, allowing users to easily browse and learn more about the events.
+  - Events View: The Events view in the Ecostyle app displays a list of upcoming sustainability-related events, showing essential details such as the event title, date, time, location, and description. Each event is presented in a card with a green background, allowing users to easily browse and learn more about the events.
 ![Event feature](https://github.com/user-attachments/assets/d8e52621-7b21-4418-a055-a3c6dc5206e2)
 
+  - Discounts View: The Discount View is designed to showcase special product promotions grouped into bundles for easy discovery and purchase. Upon entering this view, users are presented with a list of curated bundles, each displayed as an interactive card featuring an image of the included products, the total price, and any promotional details (e.g., "2x1" or "Exclusive Discount"). Each bundle card highlights key information such as the product names, original prices and discount price, allowing users to quickly evaluate the offer. The layout is intuitive and visually engaging, ensuring users can effortlessly browse and select the best deals. 
 
- - Description of the New Views: Orders and Order Detail
-Orders View: The Orders View is designed to present a comprehensive overview of the user's past orders. Upon entering this view, users are greeted with a list of their orders, displaying key details such as the order date, total amount, status, and payment method. Each order is represented as a card that users can tap to get more information. The view includes an intuitive layout with sections that display images and information about the items in each order, enabling users to quickly scan their past purchases. The app leverages caching to ensure that users can access their order data even when offline, providing a seamless experience regardless of connectivity.
+![image](https://github.com/user-attachments/assets/bbdccca9-bcd1-4f40-957c-18662ffdfff1)
+
+ - Orders View: The Orders View is designed to present a comprehensive overview of the user's past orders. Upon entering this view, users are greeted with a list of their orders, displaying key details such as the order date, total amount, status, and payment method. Each order is represented as a card that users can tap to get more information. The view includes an intuitive layout with sections that display images and information about the items in each order, enabling users to quickly scan their past purchases. The app leverages caching to ensure that users can access their order data even when offline, providing a seamless experience regardless of connectivity.
 
 <img src="https://github.com/user-attachments/assets/41f41410-c465-4e79-bd7c-d961685f9a5e" width="400" />
 
@@ -350,13 +352,45 @@ By analyzing user behavior, we have determined whether users are interested in i
 - **Redesign Strategy**: The Orders View was redesigned with a focus on enhancing the user experience while maintaining functionality both online and offline, leading to a more streamlined and effective feature.
 
 
+#### Question: How effectively is the ‘Wishlist’ feature being utilized by users, and what potential benefits or drawbacks could arise from removing or redesigning it?
 
-### 7. Documentation in the Wiki
-- **Description**: List all functionalities and design details implemented for this sprint. Failure to document means you cannot present the oral exam and will receive a score of 0 for both the deliverable and oral exam.
-- **Elements to document**:
-  - List all features delivered in this sprint (including those from Sprint 2 and Sprint 3), differentiating which features belong to each sprint.
-  - Specify the BQs for this sprint, distinguishing them from Sprint 2 and Sprint 3.
-  - Specify the eventual connectivity strategy.
-  - Specify the local storage strategy.
-  - Specify the multi-threading strategy.
-  - Specify the caching strategy.
+##### 1. **Data Collection**
+   - **User Engagement Metrics:** Track user interactions with the Wishlist feature, including the number of items added, removed, and purchased from the Wishlist. Measure how frequently users access their Wishlist and the average time spent in this section.
+   - **User Feedback:** Gather qualitative data through in-app surveys, user interviews, or reviews to understand how users perceive the Wishlist feature, its ease of use, and its value.
+   - **Conversion Tracking:** Monitor how often items saved to the Wishlist are eventually purchased compared to items not added to the Wishlist.
+   - **Demographic Insights:** Analyze the usage of the Wishlist feature across different user segments (e.g., frequent shoppers vs. casual browsers, age groups) to identify patterns.
+   - **Behavioral Analysis:** Identify whether users who engage with the Wishlist are more likely to spend more time in the app, make repeat purchases, or explore other features.
+
+##### 2. **Data Analysis**
+   - **Wishlist Utilization Analysis:** Examine how many users actively use the Wishlist feature and the average number of items saved per user. Determine if the Wishlist is primarily used for future purchases, price tracking, or as a way to bookmark items.
+   - **User Feedback Sentiment Analysis:** Evaluate feedback to identify recurring themes, such as satisfaction, frustrations, or desired improvements (e.g., better organization, notifications for discounts on Wishlist items).
+   - **Purchase Behavior Correlation:** Compare conversion rates of Wishlist items versus non-Wishlist items to assess its impact on user purchasing decisions.
+   - **Feature Comparison:** Assess the Wishlist's performance against other related features (e.g., Shopping Cart or Recently Viewed Items) to understand its relative importance to users.
+
+##### 3. **Impact Assessment**
+   - **Benefits of Keeping the Wishlist Feature:**
+     - Identify how the Wishlist helps users organize desired items, track potential purchases, and enhance their shopping experience.
+     - Highlight its role in increasing user retention by encouraging users to return to the app to review or purchase saved items.
+     - Evaluate how it contributes to higher sales or conversion rates by allowing users to monitor price changes or promotions.
+   - **Drawbacks of Keeping the Wishlist Feature:**
+     - Assess whether the feature creates unnecessary clutter or complexity for users who don’t actively use it.
+     - Investigate if maintaining the feature consumes significant development or operational resources without delivering proportional value.
+   - **Benefits of Removing/Redesigning the Wishlist Feature:**
+     - Determine if removing the feature would simplify the user interface, reduce app complexity, or redirect resources toward more impactful features.
+     - Explore redesigning the Wishlist to include features like price alerts, sharing capabilities, or better organization (e.g., categorizing saved items) to improve usability and engagement.
+   - **Drawbacks of Removing/Redesigning the Wishlist Feature:**
+     - Evaluate the risk of alienating loyal users who rely on the Wishlist as part of their shopping experience.
+     - Assess potential revenue loss if the Wishlist is a significant driver of conversions or repeat visits to the app.
+
+##### 4. **Recommendations**
+   - Based on data analysis, recommend whether to retain, remove, or redesign the Wishlist feature. For example:
+     - **If retaining:** Suggest improvements, such as integrating price drop alerts, enabling Wishlist sharing, or adding personalized recommendations based on saved items.
+     - **If redesigning:** Propose features like grouping Wishlist items by category, enhancing the UI/UX for easier navigation, or providing contextual notifications (e.g., restocks or limited-time deals).
+     - **If removing:** Provide strategies to migrate Wishlist users to alternative app features, like "Favorites" or "Recently Viewed Items," to minimize user disruption.
+   - Ensure recommendations align with business objectives, user engagement trends, and overall app goals.
+
+##### 5. **Continuous Monitoring and Adjustment**
+   - Propose ongoing tracking of Wishlist-related metrics, such as engagement and conversion rates, to measure the impact of any changes.
+   - Recommend A/B testing for new Wishlist designs or features to validate their effectiveness before full implementation.
+   - Suggest periodic user surveys to gauge satisfaction and identify new user needs or preferences related to the Wishlist feature.
+
