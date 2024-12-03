@@ -99,9 +99,11 @@ In parallel, Memory Management enhancements were applied to minimize excessive m
 
 
 2. **Lower CPU Usage:**
-   - **CPU Load in Full Screen Rebuilds:** When the entire screen is rebuilt on every state change, the CPU is responsible for recalculating and re-rendering the whole widget tree, which can be resource-intensive, especially on devices with limited processing power. This can lead to sluggish performance and a less responsive UI.
-   - **Targeted Updates:** By updating only the relevant part of the UI (the payment method section), the CPU's workload is dramatically reduced. The CPU only has to manage a smaller state update, leading to less processing time per frame and a more efficient use of resources.
-   - **Impact:** With fewer computations required to manage the widget tree, the overall CPU usage decreases, ensuring smoother interactions and preventing the app from becoming sluggish, especially on older or lower-end devices.
+   - **CPU Load in Full Screen Rebuilds:** When the entire screen is rebuilt on every state change, the CPU is responsible for recalculating and re-rendering the entire widget tree. This can be highly resource-intensive, especially for complex screens with numerous widgets and dynamic content. As a result, devices with limited processing power may struggle to keep up, leading to sluggish performance, dropped frames, and a less responsive UI.
+   - **Targeted Updates:** By isolating state changes to only the relevant part of the UI (e.g., the payment method section), the CPU workload is significantly reduced. This targeted update approach ensures that only a specific widget subtree is rebuilt, rather than the entire widget hierarchy. Consequently, the CPU performs fewer calculations, optimizing the rendering process and conserving processing power.
+   - **Improved Frame Rate Stability:** With fewer resources dedicated to unnecessary computations, the CPU can maintain a stable frame rate, even during high-load scenarios or repeated state updates. This reduces the risk of dropped frames and visual stutters, ensuring a smoother and more responsive user experience.
+   - **Impact on User Experience:** By decreasing the CPU’s workload, the overall app performance improves, especially on older or lower-end devices. The UI remains fluid and responsive during interactions, such as selecting a payment method or making changes to the checkout process. This efficiency not only enhances user satisfaction but also extends device battery life by preventing excessive CPU usage.
+   - **Scalability Benefits:** Lower CPU usage enables the app to handle more complex features and larger data sets without a proportional increase in resource demands. This ensures the app can scale efficiently as it grows in functionality or supports more demanding use cases in the future.
 
 
 ![image](https://github.com/user-attachments/assets/2ffa4846-c5f1-4fb8-9437-00001b6c7b67)
